@@ -70,6 +70,16 @@
   .wide{grid-column:1 / -1}
   .wide .thumb{height:180px}
 
+  .current{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px 30px;margin-bottom:22px}
+  .current .kicker{margin-bottom:12px}
+  .current-lead{font-size:1.05rem}
+  .current ul{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:12px 28px;margin:18px 0}
+  .current li{padding-left:18px;position:relative;color:var(--muted)}
+  .current li:before{content:"";position:absolute;left:0;top:.7em;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+  .current li b{color:var(--ink);font-weight:500}
+  .current .note{font-size:.9rem;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+  @media (max-width:760px){.current ul{grid-template-columns:1fr}}
+
   .method{display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
   .method b{display:block;font-family:Fraunces,serif;font-weight:500;font-size:1.25rem;margin:12px 0 6px}
   .method .n{font-size:.8rem;color:var(--accent);letter-spacing:.14em}
@@ -107,6 +117,17 @@
 
   <section id="lavori">
     <div class="head"><h2>Lavori</h2><p>Demo pronte da provare e acquistare, personalizzate sulla tua attività, e progetti realizzati per i clienti.</p></div>
+    <div class="current">
+      <div class="kicker">Oggi in lavorazione</div>
+      <p class="current-lead">Oltre alle vetrine qui sotto, in questo momento sto lavorando a <strong>4 progetti attivi</strong>:</p>
+      <ul>
+        <li><b>Un'applicazione per lo yoga</b></li>
+        <li><b>Un'applicazione per una ditta di murature</b></li>
+        <li><b>Il montaggio di un film horror</b></li>
+        <li><b>Un negozio online</b></li>
+      </ul>
+      <p class="note">Prossimamente questa pagina verrà aggiornata con i nuovi lavori. Per rispetto della riservatezza dei clienti, alcuni progetti li mostro solo su richiesta.</p>
+    </div>
     <div class="grid">
       <a class="work wide featured" href="/pizzeria/">
         <div class="thumb pizza"><span class="tag">In lavorazione · 3D</span><span class="pizza-sign" aria-hidden="true"><small>PIZZERIA</small>Il Forno</span></div>
