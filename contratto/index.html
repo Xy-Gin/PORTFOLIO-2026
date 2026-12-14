@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Contratto quadro per servizi digitali su commissione — Luca Bagnarol</title>
 <meta name="description" content="Condizioni generali e contratto quadro di Luca Bagnarol per siti web, e-commerce, applicazioni web, contenuti e automazioni realizzati su commissione.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/fonts/site.css">
 <style>
   :root{--bg:#f6f2ea;--ink:#1d1a16;--muted:#6f675c;--line:rgba(29,26,22,.14);--accent:#c8553d;--card:#fffdf8}
   *{box-sizing:border-box;margin:0;padding:0}
@@ -29,6 +28,7 @@
   .fields p{display:flex;gap:10px;align-items:flex-end}
   .fields p span{flex:0 0 auto}
   .fields p i{flex:1;border-bottom:1px solid var(--ink);min-height:1.4em}
+  .fields p.hint{display:block;color:var(--muted);font-size:.9rem;margin-top:-4px}
   .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 22px 14px;margin:18px 0}
   .checks5{list-style:none;margin:8px 0}
   .checks5 li{margin:14px 0}
@@ -54,11 +54,11 @@
 
   <main>
     <h1>Contratto quadro per servizi digitali su commissione</h1>
-    <p class="updated">Versione del 1 dicembre 2026</p>
+    <p class="updated">Versione del 2 dicembre 2026</p>
     <button class="print" onclick="window.print()">Stampa o salva in PDF</button>
 
     <h2>Le parti</h2>
-    <p><strong>Luca Bagnarol</strong>, con sede in Viale San Giovanni 88/1, 33078 San Vito al Tagliamento (PN), partita IVA 02009930930, email <a href="mailto:flamingoleg@proton.me">flamingoleg@proton.me</a>, PEC <a href="mailto:bagnarolluca@domicilio.online">bagnarolluca@domicilio.online</a> ("Fornitore")</p>
+    <p><strong>Luca Bagnarol</strong>, con sede in Viale San Giovanni 88/1, 33078 San Vito al Tagliamento (PN), partita IVA 02009930930, operante con il nome commerciale Gianni.automazioni, email <a href="mailto:flamingoleg@proton.me">flamingoleg@proton.me</a>, PEC <a href="mailto:bagnarolluca@domicilio.online">bagnarolluca@domicilio.online</a> ("Fornitore")</p>
     <p>e</p>
     <div class="fields">
       <p>☐ Impresa / professionista &nbsp; ☐ Privato</p>
@@ -69,7 +69,7 @@
       <p><span>Legale rappresentante:</span><i></i></p>
       <p><span>Email:</span><i></i></p>
       <p><span>Telefono:</span><i></i></p>
-      <p><span>Referente per comunicazioni e approvazioni:</span><i></i></p>
+      <p><span>Referente per comunicazioni e approvazioni (nome e telefono):</span><i></i></p>
     </div>
     <p>(di seguito "Committente")</p>
 
@@ -77,18 +77,20 @@
     <div class="fields">
       <p><span><strong>A. Servizio offerto:</strong></span><i></i></p>
       <p><i></i></p>
-      <p><span><strong>B. Tempi:</strong></span><i></i></p>
+      <p class="hint"><em>Indicare quantità, formato e durata di ciascun elemento, ad esempio: montaggio di 5 video da circa 90 secondi ciascuno e ritocco di 100 foto.</em></p>
+      <p><strong>B. Tempi:</strong>&nbsp;consegna entro il ____ / ____ / ________</p>
       <p><strong>C. Prezzi:</strong></p>
       <p><span>Realizzazione:</span><i></i><span>€</span></p>
       <p><span>Hosting, backup, sicurezza e manutenzione mensile ordinaria (se prevista):</span><i></i><span>€ al mese</span></p>
       <p><span>Tariffa oraria per gli interventi extra:</span><i></i><span>€</span></p>
       <p><span>Pagamento: ☐ 100% anticipato ☐ acconto e saldo prima della pubblicazione; percentuale di acconto:</span><i></i></p>
-      <p>Metodo di pagamento: carta o altri metodi tramite link sicuro Stripe inviato dal Fornitore</p>
+      <p>Metodo di pagamento: carta o altri metodi tramite link sicuro Stripe inviato dal Fornitore.</p>
       <p><strong>D. Opzioni:</strong></p>
-      <p>Cessione del codice sorgente ☐ sì ☐ no</p>
+      <p>Cessione del codice sorgente ☐ sì ☐ no ☐ non applicabile</p>
       <p><span><strong>E. Cosa non è compreso:</strong></span><i></i></p>
       <p><i></i></p>
-      <p><strong>F. Dominio, hosting e licenze:</strong>&nbsp;intestati a ☐ Committente ☐ Fornitore; pagati da ☐ Committente ☐ Fornitore (incluso nel prezzo)</p>
+      <p class="hint"><em>Indicare cosa è escluso, oppure scrivere "nulla".</em></p>
+      <p><strong>F. Dominio, hosting e licenze:</strong>&nbsp;☐ non applicabile; altrimenti intestati a ☐ Committente ☐ Fornitore; pagati da ☐ Committente ☐ Fornitore (incluso nel prezzo)</p>
     </div>
 
     <h2>Parte Seconda – Condizioni Generali</h2>
@@ -96,11 +98,11 @@
 
     <p><strong>1. Oggetto.</strong> Il contratto si compone delle presenti Condizioni Generali, della Scheda d'Ordine, che prevale in caso di contrasto, e degli Allegati. Il Fornitore si impegna a realizzare con cura e professionalità i servizi digitali commissionati dal Committente, organizzando il lavoro in autonomia, con obbligazione di mezzi, e potendo avvalersi di collaboratori esperti nel settore. Sono compresi i soli servizi indicati nella Scheda; ogni ulteriore richiesta sarà volentieri valutata con un preventivo separato.</p>
 
-    <p><strong>2. Pagamenti.</strong> Salvo diversa scelta nella Scheda, il corrispettivo viene saldato per intero prima dell'avvio dei lavori, così da poter riservare al Committente tempo e attenzione dedicati; i canoni sono corrisposti in anticipo a inizio periodo. Con la modalità acconto più saldo, il saldo precede la pubblicazione e la consegna di codice e credenziali. I pagamenti con carta sono gestiti da Stripe: il Fornitore non vede né conserva i dati completi della carta. I costi di servizi di terzi necessari ai Servizi indicati nella Scheda (dominio, hosting, licenze, plugin, servizi di IA) sono già inclusi nei prezzi pattuiti. Eventuali costi di terzi aggiuntivi, richiesti dal Committente o non previsti nella Scheda, nonché gli account a lui intestati (ad esempio negli app store), restano a suo carico e sono sempre sottoposti prima alla sua approvazione. In caso di ritardo nei pagamenti decorrono gli interessi di mora previsti dal D.Lgs. 231/2002 (interessi legali per i consumatori) e il Fornitore, dopo averne dato avviso scritto, può sospendere i Servizi, compresa la pubblicazione online, fino alla regolarizzazione.</p>
+    <p><strong>2. Pagamenti.</strong> Salvo diversa scelta nella Scheda, il corrispettivo viene saldato per intero prima dell'avvio dei lavori, così da poter riservare al Committente tempo e attenzione dedicati; i canoni sono corrisposti in anticipo a inizio periodo. Con la modalità acconto più saldo, il saldo precede la pubblicazione e la consegna di codice e credenziali. I pagamenti con carta sono gestiti da Stripe: il Fornitore non vede né conserva i dati completi della carta. I costi di servizi di terzi necessari ai Servizi indicati nella Scheda (dominio, hosting, licenze, plugin, servizi di IA) sono inclusi nei prezzi pattuiti, salvo diversa indicazione nella Scheda (lettera F). Eventuali costi di terzi aggiuntivi, richiesti dal Committente o non previsti nella Scheda, nonché gli account a lui intestati (ad esempio negli app store), restano a suo carico e sono sempre sottoposti prima alla sua approvazione. In caso di ritardo nei pagamenti decorrono gli interessi di mora previsti dal D.Lgs. 231/2002 (interessi legali per i consumatori) e il Fornitore, dopo averne dato avviso scritto, può sospendere i Servizi, compresa la pubblicazione online, fino alla regolarizzazione.</p>
 
-    <p><strong>3. Collaborazione del Committente.</strong> Per consentire di lavorare al meglio e nei tempi previsti, il Committente si impegna a fornire materiali, accessi e approvazioni entro 10 giorni dalla richiesta. Il Committente garantisce che testi, immagini, loghi, marchi e dati forniti sono leciti e nella sua disponibilità, e tiene indenne il Fornitore da eventuali pretese di terzi al riguardo. Qualora il materiale necessario non pervenga entro 30 giorni dalla richiesta, il Fornitore, d'intesa ove possibile con il Committente, potrà riprogrammare i lavori oppure considerare concluso l'incarico per la parte già eseguita, trattenendo le somme ricevute.</p>
+    <p><strong>3. Collaborazione del Committente.</strong> Per consentire di lavorare al meglio e nei tempi previsti, il Committente si impegna a fornire materiali, accessi e approvazioni entro 10 giorni dalla richiesta. Il Committente garantisce che testi, immagini, loghi, marchi e dati forniti sono leciti e nella sua disponibilità, e tiene indenne il Fornitore da eventuali pretese di terzi al riguardo. Qualora il materiale necessario non pervenga entro 30 giorni dalla richiesta, il Fornitore, d'intesa ove possibile con il Committente, potrà riprogrammare i lavori oppure considerare concluso l'incarico per la parte già eseguita, trattenendo le somme corrispondenti al lavoro svolto e alle spese sostenute e restituendo l'eventuale eccedenza.</p>
 
-    <p><strong>4. Tempi, revisioni e collaudo.</strong> I tempi indicati sono una stima formulata in buona fede: decorrono dal pagamento e dalla consegna dei materiali e si adeguano in caso di ritardi del Committente, nuove richieste, problemi di servizi di terzi o forza maggiore. Sono incluse due revisioni prima della consegna definitiva, salvo diversa indicazione nella Scheda; ulteriori modifiche, o modifiche a elementi già approvati, saranno realizzate come lavoro extra, alla tariffa oraria indicata e previo pagamento anticipato. Il Committente dispone di 7 giorni dalla consegna per verificare il Prodotto e segnalare per iscritto eventuali difformità, che saranno corrette senza costi aggiuntivi; trascorso tale termine, o con la pubblicazione o l'uso del Prodotto, questo si intende accettato. Per i 30 giorni successivi all'accettazione, il Fornitore corregge gratuitamente ogni malfunzionamento a lui imputabile.</p>
+    <p><strong>4. Tempi, revisioni e collaudo.</strong> I tempi indicati sono una stima formulata in buona fede: decorrono dal pagamento e dalla consegna dei materiali e si adeguano in caso di ritardi del Committente, nuove richieste, problemi di servizi di terzi o forza maggiore. Sono incluse due revisioni prima della consegna definitiva, salvo diversa indicazione nella Scheda; ulteriori modifiche, o modifiche a elementi già approvati, saranno realizzate come lavoro extra, alla tariffa oraria indicata e previo pagamento anticipato. Il Committente dispone di 7 giorni dalla consegna per verificare il Prodotto e segnalare per iscritto eventuali difformità, che saranno corrette senza costi aggiuntivi; trascorso tale termine, o con la pubblicazione o l'uso del Prodotto, questo si intende accettato. Per i 30 giorni successivi all'accettazione, il Fornitore corregge gratuitamente ogni malfunzionamento a lui imputabile. Per i Committenti privati restano ferme la garanzia legale di conformità di contenuti e servizi digitali (artt. 135-octies e seguenti del Codice del Consumo) e i relativi termini, che il presente articolo non limita.</p>
 
     <p><strong>5. Proprietà intellettuale e portfolio.</strong> Con il pagamento integrale, il Committente acquisisce i diritti sul Prodotto realizzato per lui; fino a quel momento i diritti restano al Fornitore e il Prodotto non può essere utilizzato. Know-how, strumenti e componenti riutilizzabili restano del Fornitore e sono concessi al Committente in licenza d'uso non esclusiva e perpetua, limitata al Prodotto. Le componenti di terzi restano soggette alle rispettive licenze. Il codice sorgente viene consegnato quando previsto nella Scheda. Il Fornitore ha diritto di indicare in modo discreto il proprio nome nel Prodotto (ad esempio nel piè di pagina, con la dicitura "Realizzato da Luca Bagnarol") e il Committente si impegna gentilmente a non rimuoverlo. Il Fornitore ha inoltre diritto di mostrare il Prodotto nel proprio portfolio e nei propri canali promozionali, senza mai divulgare dati o informazioni riservate del Committente e salvo sua richiesta scritta contraria.</p>
 
@@ -114,11 +116,11 @@
 
     <p><strong>10. Limitazione di responsabilità.</strong> Fuori dai casi di dolo o colpa grave, per i quali la responsabilità non può essere limitata (art. 1229 c.c.), il Fornitore non risponde di danni indiretti, lucro cessante, perdita di dati, fatturato o clientela, e la sua responsabilità complessiva non supera l'importo pagato per il Servizio interessato o, per la manutenzione, i canoni degli ultimi 12 mesi. Si raccomanda al Committente di conservare sempre una copia dei propri dati. Il presente articolo non si applica nei casi in cui la legge non lo consente.</p>
 
-    <p><strong>11. Recesso, risoluzione e forza maggiore.</strong> Il Committente è libero di recedere in qualsiasi momento con comunicazione scritta; in tal caso il Fornitore trattiene le somme ricevute a compenso del lavoro svolto, dell'impegno riservato e delle spese sostenute (art. 2237 c.c.), e il Committente corrisponde l'eventuale differenza. Il Fornitore può recedere solo per giusta causa, rimborsando la parte di lavoro non eseguita. Il contratto si risolve di diritto (art. 1456 c.c.), su dichiarazione del Fornitore, in caso di mancato pagamento, violazione delle garanzie su materiali o dati, o uso illecito del Prodotto. Gli eventi di forza maggiore sospendono i termini per la loro durata.</p>
+    <p><strong>11. Recesso, risoluzione e forza maggiore.</strong> Il Committente è libero di recedere in qualsiasi momento con comunicazione scritta; in tal caso il Committente rimborsa le spese sostenute e corrisponde il compenso per il lavoro svolto (art. 2237 c.c.); il Fornitore trattiene tali importi dalle somme ricevute e restituisce l'eventuale eccedenza, oppure il Committente corrisponde l'eventuale differenza. Il Fornitore può recedere solo per giusta causa, rimborsando la parte di lavoro non eseguita. Il contratto si risolve di diritto (art. 1456 c.c.), su dichiarazione del Fornitore, in caso di mancato pagamento, violazione delle garanzie su materiali o dati, o uso illecito del Prodotto. Gli eventi di forza maggiore sospendono i termini per la loro durata.</p>
 
-    <p><strong>12. Committenti privati.</strong> Il consumatore che conclude il contratto a distanza o fuori dai locali commerciali ha diritto di recedere entro 14 giorni, senza indicarne il motivo. Se desidera che i lavori inizino subito e lo indica nella Sezione del Committente, in caso di recesso corrisponde solo il servizio già prestato e, a servizio completato, il diritto di recesso non è più esercitabile. Restano in ogni caso garantiti tutti i diritti che la legge riconosce ai consumatori.</p>
+    <p><strong>12. Committenti privati.</strong> Il consumatore che conclude il contratto a distanza o fuori dai locali commerciali ha diritto di recedere entro 14 giorni, senza indicarne il motivo. Il termine decorre dalla conclusione del contratto. Per recedere basta inviare, prima della scadenza, una dichiarazione esplicita agli indirizzi del Fornitore indicati nel contratto, anche usando il modulo dell'Allegato C. Il Fornitore rimborsa le somme ricevute entro 14 giorni dalla comunicazione di recesso, con lo stesso mezzo di pagamento usato dal Committente, trattenendo solo l'importo dell'eventuale servizio già prestato su sua richiesta. Se desidera che i lavori inizino subito e lo indica nella Sezione del Committente, in caso di recesso corrisponde solo il servizio già prestato e, a servizio completato, il diritto di recesso non è più esercitabile. Restano in ogni caso garantiti tutti i diritti che la legge riconosce ai consumatori.</p>
 
-    <p><strong>13. Disposizioni finali.</strong> Le comunicazioni avvengono per iscritto agli indirizzi indicati; le approvazioni via messaggio sono valide se provengono dal referente. Il contratto non può essere ceduto senza consenso scritto. Eventuali modifiche sono valide solo se concordate per iscritto; l'eventuale invalidità di una clausola non incide sulle altre; la tolleranza di una Parte non costituisce rinuncia ai propri diritti. Si applica la legge italiana; per ogni controversia è competente in via esclusiva il Foro di Vicenza, salvo il foro del consumatore. Le Parti si impegnano comunque a cercare sempre, in prima battuta, una soluzione amichevole.</p>
+    <p><strong>13. Disposizioni finali.</strong> Le comunicazioni avvengono per iscritto agli indirizzi indicati; le approvazioni via messaggio sono valide se provengono dal referente. Il contratto non può essere ceduto senza consenso scritto. Eventuali modifiche sono valide solo se concordate per iscritto; l'eventuale invalidità di una clausola non incide sulle altre; la tolleranza di una Parte non costituisce rinuncia ai propri diritti. Si applica la legge italiana; per ogni controversia è competente in via esclusiva il Foro di Vicenza, salvo il foro del consumatore. Il contratto può essere firmato con firma elettronica avanzata o qualificata, valida anche per l'approvazione specifica delle clausole ai sensi degli artt. 1341 e 1342 c.c. Le Parti si impegnano comunque a cercare sempre, in prima battuta, una soluzione amichevole.</p>
 
     <h2>Allegato A – Informativa privacy (art. 13 GDPR)</h2>
     <p>Questa è una sintesi: l'informativa completa, che prevale in caso di dubbio, è pubblicata su <a href="/privacy/">portfolio-2026.bagnarolluca.workers.dev/privacy</a>.</p>
@@ -127,13 +129,25 @@
     <p><strong>Finalità e basi giuridiche:</strong> esecuzione del contratto (art. 6.1.b GDPR); obblighi di legge e fiscali (art. 6.1.c); tutela dei diritti, sicurezza dei sistemi, presentazione del lavoro nel portfolio e comunicazioni su servizi simili a quelli acquistati, a cui ci si può opporre in ogni momento (art. 6.1.f e art. 130, comma 4, Codice Privacy).</p>
     <p><strong>Intelligenza artificiale:</strong> usata come descritto all'art. 6, senza usare i dati del Committente per addestrare modelli e senza decisioni basate unicamente su trattamenti automatizzati.</p>
     <p><strong>Destinatari:</strong> commercialista, banche, Stripe, fornitori di hosting, cloud, email, firma elettronica, fatturazione e IA indicati nell'informativa completa, autorità ove previsto. Eventuali trasferimenti fuori dall'UE solo con decisione di adeguatezza (anche EU-U.S. Data Privacy Framework) o clausole contrattuali standard.</p>
-    <p><strong>Conservazione:</strong> durata del rapporto più 10 anni.</p>
+    <p><strong>Conservazione:</strong> per la durata del rapporto e poi fino a 10 anni per gli obblighi fiscali e la tutela dei diritti; per le altre attività (richieste di preventivo, log di sicurezza) valgono i tempi più brevi indicati nella sezione 2 dell'informativa completa.</p>
     <p><strong>Diritti:</strong> accesso, rettifica, cancellazione, limitazione, portabilità, opposizione, revoca del consenso, reclamo al Garante per la protezione dei dati personali; scrivendo agli indirizzi indicati. Il conferimento è necessario per il contratto.</p>
 
     <h2>Allegato B – Nomina a responsabile del trattamento (art. 28 GDPR)</h2>
     <p>Si applica ogni volta che il Fornitore tratta dati personali per conto del Committente. Il Committente (Titolare) nomina il Fornitore (Responsabile) per i trattamenti necessari ai Servizi, per la durata del contratto, su dati identificativi, di contatto, di account, ordini e navigazione di clienti, utenti e dipendenti del Titolare; categorie particolari e dati giudiziari solo previo accordo scritto. Il Responsabile non usa i dati per finalità proprie, non li vende e non li usa per addestrare modelli.</p>
-    <p>Il Responsabile: tratta i dati solo su istruzioni documentate del Titolare; vincola alla riservatezza chi li tratta; adotta misure di sicurezza adeguate (art. 32), come connessioni cifrate, credenziali protette, backup e aggiornamenti; assiste il Titolare con le richieste degli interessati, inoltrandogli entro 5 giorni lavorativi quelle ricevute direttamente, con costi a parte se eccedenti; comunica le violazioni senza ritardo e comunque entro 48 ore; consente verifiche al massimo una volta l'anno con 15 giorni di preavviso, a spese del Titolare.</p>
+    <p>Il Responsabile: tratta i dati solo su istruzioni documentate del Titolare; vincola alla riservatezza chi li tratta; adotta misure di sicurezza adeguate (art. 32), come connessioni cifrate, credenziali protette, backup e aggiornamenti; assiste il Titolare con le richieste degli interessati, inoltrandogli entro 5 giorni lavorativi quelle ricevute direttamente, con costi a parte se eccedenti; comunica le violazioni senza ritardo e comunque entro 48 ore; consente verifiche al massimo una volta l'anno con 15 giorni di preavviso, a spese del Titolare. Il Responsabile informa subito il Titolare se ritiene che un'istruzione violi il GDPR; lo assiste, tenendo conto delle informazioni di cui dispone, negli adempimenti degli artt. 32-36 GDPR, compresa la valutazione d'impatto e la consultazione preventiva; mette a sua disposizione le informazioni necessarie a dimostrare il rispetto dell'art. 28. Dopo una violazione dei dati il Titolare può svolgere una verifica aggiuntiva, anche oltre il limite annuale.</p>
     <p>Il Titolare autorizza in via generale sub-responsabili (hosting, cloud, email, sviluppo e, se autorizzati, servizi di IA), vincolati agli stessi obblighi; l'elenco aggiornato è nella sezione 6 dell'informativa completa e il Responsabile ne comunica le modifiche, e il Titolare può opporsi per motivi fondati entro 15 giorni. Trasferimenti extra UE solo con decisione di adeguatezza (anche EU-U.S. Data Privacy Framework) o clausole contrattuali standard. A fine rapporto i dati sono restituiti o cancellati su scelta del Titolare entro 30 giorni, altrimenti cancellati entro i successivi 60, backup compresi, salvo obblighi di legge. Ciascuna Parte risponde ai sensi dell'art. 82 GDPR, fermi gli artt. 7 e 10. Il presente Allegato si intende sottoscritto dalle Parti con la firma del contratto.</p>
+
+    <h2>Allegato C – Modulo di recesso (solo per i Committenti privati)</h2>
+    <p>Compilare e restituire questo modulo solo se si desidera recedere dal contratto (art. 12).</p>
+    <p>Destinatario: Luca Bagnarol, Viale San Giovanni 88/1, 33078 San Vito al Tagliamento (PN), email <a href="mailto:flamingoleg@proton.me">flamingoleg@proton.me</a>, PEC <a href="mailto:bagnarolluca@domicilio.online">bagnarolluca@domicilio.online</a>.</p>
+    <div class="fields">
+      <p><span>Con la presente io/noi notifico/notifichiamo il recesso dal mio/nostro contratto per la prestazione dei seguenti servizi:</span><i></i></p>
+      <p><span>Ordinato il:</span><i></i></p>
+      <p><span>Nome del/dei consumatore/i:</span><i></i></p>
+      <p><span>Indirizzo del/dei consumatore/i:</span><i></i></p>
+      <p><span>Firma del/dei consumatore/i (solo se il presente modulo è notificato in versione cartacea):</span><i></i></p>
+      <p><span>Data:</span><i></i></p>
+    </div>
 
     <h2>Parte Terza – Sezione del Committente</h2>
     <p>Dichiarazioni del Committente: per poter avviare i lavori, la preghiamo di spuntare le prime tre dichiarazioni e di indicare la sua scelta per le ultime due voci.</p>
