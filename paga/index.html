@@ -27,25 +27,25 @@
   .ordine .canone{color:var(--muted);font-size:.92rem;margin-top:4px}
   h1{font-size:clamp(1.5rem,5vw,2rem);font-weight:800;margin:28px 0 6px;letter-spacing:-.01em}
   .intro{color:var(--muted)}
-  h2{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:28px 0 10px}
+  h2{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:26px 0 8px}
   h2 b{color:var(--yellow);margin-right:6px}
-  .scelte{display:grid;gap:10px}
-  .scelta{position:relative;display:flex;gap:12px;align-items:center;padding:14px 16px;background:var(--panel);border:2px solid var(--line);border-radius:14px;cursor:pointer;transition:border-color .15s,background .15s,transform .1s}
+  .scelte{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+  .scelta{position:relative;display:flex;gap:9px;align-items:center;padding:9px 11px;background:var(--panel);border:1.5px solid var(--line);border-radius:10px;cursor:pointer;transition:border-color .15s,background .15s,transform .1s}
   .scelta:hover{border-color:rgba(255,255,0,.55)}
   .scelta:active{transform:scale(.99)}
   .scelta input{position:absolute;opacity:0;pointer-events:none}
-  .spunta{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid rgba(255,255,255,.4);display:grid;place-items:center;transition:all .15s}
+  .spunta{flex:none;width:18px;height:18px;border-radius:5px;border:2px solid rgba(255,255,255,.4);display:grid;place-items:center;transition:all .15s}
   .scelta.radio .spunta{border-radius:50%}
-  .spunta svg{width:15px;height:15px;opacity:0;transition:opacity .15s}
-  .scelta:has(input:checked){border-color:var(--yellow);background:rgba(255,255,0,.10);box-shadow:0 0 18px rgba(255,255,0,.28)}
+  .spunta svg{width:11px;height:11px;opacity:0;transition:opacity .15s}
+  .scelta:has(input:checked){border-color:var(--yellow);background:rgba(255,255,0,.10);box-shadow:0 0 12px rgba(255,255,0,.25)}
   .scelta:has(input:checked) .spunta{background:var(--yellow);border-color:var(--yellow)}
   .scelta:has(input:checked) .spunta svg{opacity:1}
   .scelta:has(input:focus-visible){outline:3px solid rgba(255,255,0,.5);outline-offset:2px}
-  .scelte.due{grid-template-columns:1fr 1fr}
+  .scelte .scelta:last-child:nth-child(odd){grid-column:1 / -1}
   .nota{color:var(--muted);font-size:.86rem;margin:-2px 0 10px}
-  .testo strong{display:block;font-size:1.02rem}
+  .testo strong{display:block;font-size:.84rem;font-weight:600;line-height:1.3}
   .testo small{display:block;color:var(--muted);font-size:.86rem;margin-top:3px}
-  .paga{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:32px;padding:19px 26px;border-radius:14px;background:var(--ok);color:#06210f;border:none;font:inherit;font-size:1.15rem;font-weight:800;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s;box-shadow:0 0 0 0 rgba(37,211,102,.5)}
+  .paga{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:22px;padding:19px 26px;border-radius:14px;background:var(--ok);color:#06210f;border:none;font:inherit;font-size:1.15rem;font-weight:800;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s;box-shadow:0 0 0 0 rgba(37,211,102,.5)}
   .paga:not(:disabled){animation:pulse 1.8s ease-out 1}
   .paga:disabled{background:#2a3a36;color:#7d8f8a;cursor:not-allowed}
   @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}100%{box-shadow:0 0 0 18px rgba(37,211,102,0)}}
@@ -71,16 +71,15 @@
     </div>
     <p class="err" id="errore">Questo link di pagamento non è valido. Scrivi a <a href="mailto:gianni.automazioni@gmail.com">gianni.automazioni@gmail.com</a>.</p>
 
-    <h1>Tocca e conferma</h1>
 
     <form id="f">
-      <h2>Confermo</h2>
+      <h2>Tocca per confermare</h2>
       <div class="scelte">
-        <label class="scelta"><input type="checkbox" name="d1" value="si"><span class="spunta"><svg viewBox="0 0 16 16" fill="none" stroke="#000" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="testo"><strong>Accetto i <a href="/termini/" target="_blank" rel="noopener">Termini</a> e la <a href="/privacy/" target="_blank" rel="noopener">privacy</a></strong></span></label>
-        <label class="scelta"><input type="checkbox" name="d2" value="si"><span class="spunta"><svg viewBox="0 0 16 16" fill="none" stroke="#000" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="testo"><strong>I materiali che invio sono miei o autorizzati</strong></span></label>
-        <label class="scelta"><input type="checkbox" name="d3" value="si"><span class="spunta"><svg viewBox="0 0 16 16" fill="none" stroke="#000" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="testo"><strong>I dati che ho dato sono corretti</strong></span></label>
-        <label class="scelta"><input type="checkbox" name="ia" value="autorizzo"><span class="spunta"><svg viewBox="0 0 16 16" fill="none" stroke="#000" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="testo"><strong>Accetto l'uso dell'IA nel mio progetto (<a href="/termini/" target="_blank" rel="noopener">art. 6</a>)</strong></span></label>
-        <label class="scelta"><input type="checkbox" name="a1341" value="approvo"><span class="spunta"><svg viewBox="0 0 16 16" fill="none" stroke="#000" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="testo"><strong>Approvo gli artt. 2-11 e 13 (<a href="/termini/#clausole" target="_blank" rel="noopener">1341-1342 c.c.</a>)</strong></span></label>
+        <label class="scelta"><input type="checkbox" name="d1" value="si"><span class="spunta"><svg viewBox="0 0 16 16" fill="none" stroke="#000" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="testo"><strong>Accetto <a href="/termini/" target="_blank" rel="noopener">Termini</a> e <a href="/privacy/" target="_blank" rel="noopener">privacy</a></strong></span></label>
+        <label class="scelta"><input type="checkbox" name="d2" value="si"><span class="spunta"><svg viewBox="0 0 16 16" fill="none" stroke="#000" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="testo"><strong>Materiali miei o autorizzati</strong></span></label>
+        <label class="scelta"><input type="checkbox" name="d3" value="si"><span class="spunta"><svg viewBox="0 0 16 16" fill="none" stroke="#000" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="testo"><strong>Dati corretti</strong></span></label>
+        <label class="scelta"><input type="checkbox" name="ia" value="autorizzo"><span class="spunta"><svg viewBox="0 0 16 16" fill="none" stroke="#000" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="testo"><strong>Ok all'uso dell'<a href="/termini/" target="_blank" rel="noopener">IA</a></strong></span></label>
+        <label class="scelta"><input type="checkbox" name="a1341" value="approvo"><span class="spunta"><svg viewBox="0 0 16 16" fill="none" stroke="#000" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="testo"><strong>Approvo <a href="/termini/#clausole" target="_blank" rel="noopener">artt. 2-11, 13</a> (1341 c.c.)</strong></span></label>
       </div>
 
       <button class="paga" id="paga" type="submit" disabled>Paga ora</button>
