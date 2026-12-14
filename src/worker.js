@@ -110,13 +110,18 @@ async function inviaConferma(sessione, quando, env) {
     );
   const importo = euro(sessione.amount_total);
 
-  const risposte = (sessione.custom_fields || []).map((campo) => {
-    const domanda = campo.label?.custom || campo.key;
-    const valore = campo.dropdown?.value ?? campo.text?.value ?? campo.numeric?.value ?? "";
-    const opzione = campo.dropdown?.options?.find((o) => o.value === valore);
-    return { chiave: campo.key, domanda, risposta: opzione?.label || valore || "—" };
-  });
-  const sceltaInizio = (sessione.custom_fields || []).find((c) => c.key === "inizioimmediato")?.dropdown?.value;
+  // Le scelte arrivano dalle tendine di Stripe (link vecchi) oppure dalla pagina /paga/,
+  // che le passa a Stripe in client_reference_id.
+  const risposte = (sessione.custom_fields || []).length
+    ? sessione.custom_fields.map((campo) => {
+        const domanda = campo.label?.custom || campo.key;
+        const valore = campo.dropdown?.value ?? campo.text?.value ?? campo.numeric?.value ?? "";
+        const opzione = campo.dropdown?.options?.find((o) => o.value === valore);
+        return { chiave: campo.key, domanda, valore, risposta: opzione?.label || valore || "—" };
+      })
+    : scelteDaPaginaPaga(sessione.client_reference_id);
+  const sceltaInizio = risposte.find((r) => r.chiave === "inizioimmediato")?.valore;
+  const approvato = risposte.find((r) => r.chiave === "approvazione1341")?.valore === "approvo";
   const privatoSubito = sceltaInizio === "privatosubito";
 
   // Cosa ha comprato: righe d'ordine lette da Stripe (servono una chiave API in sola lettura).
@@ -149,7 +154,9 @@ async function inviaConferma(sessione, quando, env) {
   const dettagli = [
     `Pagato il ${dataOra}`,
     [nome, cliente.email, cliente.phone, cliente.address ? formattaIndirizzo(cliente.address) : ""].filter(Boolean).join(" · "),
-    "Termini accettati, compresa l'approvazione degli artt. 1341-1342 c.c. (PDF in allegato)",
+    approvato
+      ? "Termini accettati, compresa l'approvazione degli artt. 1341-1342 c.c. (PDF in allegato)"
+      : "Termini accettati (PDF in allegato). Approvazione artt. 1341-1342 c.c.: non indicata",
     ...scelte,
     notaRecesso,
     `Rif. ${sessione.id}`,
@@ -214,6 +221,28 @@ ${haAbbonamento ? '<p style="font-size:13px;color:#6f675c;margin:10px 0 0">L\'ab
       ],
     },
   );
+}
+
+// Legge le scelte fatte su /paga/: "g1-<approvazione>-<ia>-<inizio>".
+const ETICHETTE = {
+  approvazione1341: { domanda: "Approvo artt. 2-11 e 13 (artt. 1341-1342 c.c.)", opzioni: { approvo: "Sì, li ho letti e li approvo specificamente" } },
+  usoia: { domanda: "Uso dell'IA su materiali e dati (art. 6)", opzioni: { autorizzo: "Autorizzo", nonautorizzo: "Non autorizzo" } },
+  inizioimmediato: {
+    domanda: "Se privato: inizio immediato lavori (art. 12)",
+    opzioni: { impresa: "Impresa o professionista", privatosubito: "Privato: iniziate subito", privatoattendo: "Privato: attendo i 14 giorni" },
+  },
+};
+
+function scelteDaPaginaPaga(riferimento) {
+  const parti = String(riferimento || "").split("-");
+  if (parti[0] !== "g1" || parti.length !== 4) return [];
+  return ["approvazione1341", "usoia", "inizioimmediato"].map((chiave, i) => {
+    const valore = parti[i + 1];
+    const { domanda, opzioni } = ETICHETTE[chiave];
+    return opzioni[valore]
+      ? { chiave, domanda, valore, risposta: opzioni[valore] }
+      : { chiave, domanda, valore: "", risposta: "—" };
+  });
 }
 
 async function leggiRighe(sessionId, env) {
