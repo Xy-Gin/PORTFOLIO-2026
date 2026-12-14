@@ -4,52 +4,76 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
-<title>Conferma e paga — Gianni.automazioni</title>
-<link rel="stylesheet" href="/fonts/site.css">
+<meta name="theme-color" content="#0b1614">
+<title>Conferma e paga — Gianni Automazioni</title>
+<link rel="stylesheet" href="/gianni-automazioni/fonts.css">
 <style>
-  :root{--bg:#f6f2ea;--ink:#1d1a16;--muted:#6f675c;--line:rgba(29,26,22,.14);--accent:#c8553d;--card:#fffdf8;--ok:#1f9d55;--okbg:#e8f5ee}
+  :root{--bg:#0b1614;--panel:#111f1c;--line:rgba(255,255,255,.14);--ink:#f3f3ee;--muted:#9fb0ab;--yellow:#ffff00;--ok:#25d366;--okbg:rgba(37,211,102,.12)}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
-  a{color:var(--accent)}
-  .wrap{width:min(640px,92vw);margin:0 auto}
-  header{padding:28px 0}
-  .mark{font-family:Fraunces,serif;font-weight:600;font-size:1.2rem;text-decoration:none;color:var(--ink)}
-  .mark span{color:var(--accent)}
-  main{padding:3vh 0 8vh}
-  h1{font-family:Fraunces,serif;font-weight:300;font-size:clamp(2rem,5vw,2.8rem);line-height:1.1;letter-spacing:-.02em}
-  .intro{color:var(--muted);margin:12px 0 26px}
-  h2{font-size:1rem;font-weight:600;margin:26px 0 10px}
+  body{background:var(--bg);color:var(--ink);font-family:Inter,Arial,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh}
+  a{color:var(--yellow)}
+  .wrap{width:min(620px,92vw);margin:0 auto}
+  .nastro{height:10px;background:repeating-linear-gradient(135deg,var(--yellow) 0 14px,#000 14px 26px)}
+  header{padding:34px 0 10px;text-align:center}
+  .logo{display:inline-block;max-width:100%;border:1px solid rgba(255,255,255,.8);padding:22px clamp(14px,4vw,30px);text-decoration:none}
+  .logo span{display:block;font-weight:800;letter-spacing:.12em;font-size:clamp(1rem,5.2vw,2.3rem);line-height:1.1;background-image:repeating-linear-gradient(135deg,#ffff00 0px,#ffff00 8px,#000 8px,#000 10px);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:.6px #fffbd0;filter:drop-shadow(0 0 4px #ffff0040);white-space:nowrap}
+  .sotto{color:var(--yellow);font-weight:600;letter-spacing:.08em;font-size:.86rem;margin-top:18px}
+  main{padding:18px 0 60px}
+  .ordine{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin:18px 0 8px;display:none}
+  .ordine .eti{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .ordine .riga{display:flex;justify-content:space-between;gap:14px;align-items:baseline;margin-top:8px}
+  .ordine .cosa{font-size:1.15rem;font-weight:600}
+  .ordine .quanto{font-size:1.6rem;font-weight:800;color:var(--yellow);white-space:nowrap}
+  .ordine .canone{color:var(--muted);font-size:.92rem;margin-top:4px}
+  h1{font-size:clamp(1.5rem,5vw,2rem);font-weight:800;margin:28px 0 6px;letter-spacing:-.01em}
+  .intro{color:var(--muted)}
+  h2{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:28px 0 10px}
+  h2 b{color:var(--yellow);margin-right:6px}
   .scelte{display:grid;gap:10px}
-  .scelta{position:relative;display:flex;gap:14px;align-items:flex-start;padding:16px 18px;background:var(--card);border:2px solid var(--line);border-radius:14px;cursor:pointer;transition:border-color .15s,background .15s}
-  .scelta:hover{border-color:rgba(29,26,22,.35)}
+  .scelta{position:relative;display:flex;gap:14px;align-items:flex-start;padding:16px 18px;background:var(--panel);border:2px solid var(--line);border-radius:14px;cursor:pointer;transition:border-color .15s,background .15s,transform .1s}
+  .scelta:hover{border-color:rgba(255,255,0,.55)}
+  .scelta:active{transform:scale(.99)}
   .scelta input{position:absolute;opacity:0;pointer-events:none}
-  .spunta{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid rgba(29,26,22,.35);display:grid;place-items:center;margin-top:1px;transition:all .15s}
+  .spunta{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid rgba(255,255,255,.4);display:grid;place-items:center;transition:all .15s}
   .scelta.radio .spunta{border-radius:50%}
-  .spunta svg{width:14px;height:14px;opacity:0;transition:opacity .15s}
+  .spunta svg{width:15px;height:15px;opacity:0;transition:opacity .15s}
   .scelta:has(input:checked){border-color:var(--ok);background:var(--okbg)}
   .scelta:has(input:checked) .spunta{background:var(--ok);border-color:var(--ok)}
   .scelta:has(input:checked) .spunta svg{opacity:1}
-  .scelta:has(input:focus-visible){outline:3px solid rgba(31,157,85,.35);outline-offset:2px}
-  .testo strong{display:block}
+  .scelta:has(input:focus-visible){outline:3px solid rgba(255,255,0,.5);outline-offset:2px}
+  .testo strong{display:block;font-size:1.02rem}
   .testo small{display:block;color:var(--muted);font-size:.86rem;margin-top:3px}
-  .paga{display:block;width:100%;margin-top:30px;padding:17px 26px;border-radius:14px;background:var(--ok);color:#fff;border:none;font:inherit;font-size:1.1rem;font-weight:600;cursor:pointer;transition:opacity .15s}
-  .paga:disabled{background:#b9b2a6;cursor:not-allowed}
+  .paga{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:32px;padding:19px 26px;border-radius:14px;background:var(--ok);color:#06210f;border:none;font:inherit;font-size:1.15rem;font-weight:800;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s;box-shadow:0 0 0 0 rgba(37,211,102,.5)}
+  .paga:not(:disabled){animation:pulse 1.8s ease-out 1}
+  .paga:disabled{background:#2a3a36;color:#7d8f8a;cursor:not-allowed}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}100%{box-shadow:0 0 0 18px rgba(37,211,102,0)}}
   .manca{color:var(--muted);font-size:.86rem;text-align:center;margin-top:10px}
-  .err{background:#fbe9e5;border:1px solid #e7b7ab;border-radius:12px;padding:14px 16px;margin-bottom:20px;display:none}
-  footer{padding:30px 0 40px;text-align:center;font-size:.84rem;color:var(--muted)}
+  .sicuro{display:flex;justify-content:center;gap:8px;align-items:center;color:var(--muted);font-size:.8rem;margin-top:14px}
+  .err{background:#3a1a14;border:1px solid #a1442f;border-radius:12px;padding:14px 16px;margin-top:20px;display:none}
+  footer{padding:26px 0 34px;text-align:center;font-size:.8rem;color:var(--muted);border-top:1px solid var(--line)}
   footer a{color:var(--muted)}
 </style>
 </head>
 <body>
+<div class="nastro"></div>
 <div class="wrap">
-  <header><a class="mark" href="/">Gianni.automazioni<span>.</span></a></header>
+  <header>
+    <a class="logo" href="/gianni-automazioni/"><span>GIANNI AUTOMAZIONI</span></a>
+    <p class="sotto">Conferma e pagamento</p>
+  </header>
   <main>
-    <h1>Prima di pagare</h1>
-    <p class="intro">Tocca le condizioni per confermarle: diventano verdi. Poi passi al pagamento sicuro con Stripe. Trovi tutto nei <a href="/termini/" target="_blank" rel="noopener">Termini e condizioni</a>.</p>
+    <div class="ordine" id="ordine">
+      <p class="eti">Il tuo ordine</p>
+      <div class="riga"><span class="cosa" id="cosa"></span><span class="quanto" id="quanto"></span></div>
+      <p class="canone" id="canone"></p>
+    </div>
     <p class="err" id="errore">Questo link di pagamento non è valido. Scrivi a <a href="mailto:gianni.automazioni@gmail.com">gianni.automazioni@gmail.com</a>.</p>
 
+    <h1>Ultimo passo prima di pagare</h1>
+    <p class="intro">Tocca le condizioni per confermarle: diventano verdi e si sblocca il pagamento. Trovi tutto nei <a href="/termini/" target="_blank" rel="noopener">Termini e condizioni</a>.</p>
+
     <form id="f">
-      <h2>1. Approvazione delle clausole</h2>
+      <h2><b>1</b>Approvazione delle clausole</h2>
       <div class="scelte">
         <label class="scelta">
           <input type="checkbox" name="a1341" value="approvo">
@@ -58,7 +82,7 @@
         </label>
       </div>
 
-      <h2>2. Uso dell'intelligenza artificiale (art. 6)</h2>
+      <h2><b>2</b>Uso dell'intelligenza artificiale (art. 6)</h2>
       <div class="scelte">
         <label class="scelta radio">
           <input type="radio" name="ia" value="autorizzo">
@@ -72,7 +96,7 @@
         </label>
       </div>
 
-      <h2>3. Chi sei e quando iniziare (art. 12)</h2>
+      <h2><b>3</b>Chi sei e quando iniziare (art. 12)</h2>
       <div class="scelte">
         <label class="scelta radio">
           <input type="radio" name="inizio" value="impresa">
@@ -91,22 +115,31 @@
         </label>
       </div>
 
-      <button class="paga" id="paga" type="submit" disabled>Vai al pagamento</button>
+      <button class="paga" id="paga" type="submit" disabled>Paga ora</button>
       <p class="manca" id="manca">Conferma le 3 voci per continuare.</p>
+      <p class="sicuro"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Pagamento sicuro con Stripe · carta, Apple Pay, Google Pay, Satispay e altri</p>
     </form>
   </main>
 </div>
-<footer>© <span id="y"></span> Luca Bagnarol · Gianni.automazioni · P.IVA 02009930930 · <a href="/privacy/">Privacy</a> · <a href="/termini/">Termini</a></footer>
+<footer>© <span id="y"></span> Luca Bagnarol · Gianni Automazioni · P.IVA 02009930930 · <a href="/privacy/">Privacy</a> · <a href="/termini/">Termini</a></footer>
+<div class="nastro"></div>
 <script>
   document.getElementById('y').textContent = new Date().getFullYear();
-  // Il link Stripe arriva come ?l=<codice> (la parte dopo buy.stripe.com/).
-  var codice = new URLSearchParams(location.search).get('l') || '';
+  var q = new URLSearchParams(location.search);
+  // l = codice del link Stripe (dopo buy.stripe.com/); p = cosa; e = prezzo; c = canone (es. "20 €/mese").
+  var codice = q.get('l') || '';
   var valido = /^[A-Za-z0-9]{6,64}$/.test(codice);
+  if (!valido) document.getElementById('errore').style.display = 'block';
+  if (q.get('p') || q.get('e')) {
+    document.getElementById('ordine').style.display = 'block';
+    document.getElementById('cosa').textContent = q.get('p') || '';
+    document.getElementById('quanto').textContent = q.get('e') ? q.get('e') + ' €' : '';
+    document.getElementById('canone').textContent = q.get('c') ? 'Poi ' + q.get('c') + ', disdici quando vuoi' : '';
+  }
+
   var f = document.getElementById('f');
   var paga = document.getElementById('paga');
   var manca = document.getElementById('manca');
-  if (!valido) document.getElementById('errore').style.display = 'block';
-
   function scelte() {
     return {
       a1341: f.a1341.checked ? 'approvo' : '',
@@ -118,13 +151,13 @@
     var s = scelte();
     var pronti = [s.a1341, s.ia, s.inizio].filter(Boolean).length;
     paga.disabled = !(valido && pronti === 3);
-    manca.textContent = pronti === 3 ? 'Ora inserisci i tuoi dati e paga su Stripe.' : 'Conferma le 3 voci per continuare (' + pronti + ' di 3).';
+    manca.textContent = pronti === 3 ? 'Tutto confermato: ora inserisci i tuoi dati e paga.' : 'Conferma le 3 voci per continuare (' + pronti + ' di 3).';
   }
   f.addEventListener('change', aggiorna);
   f.addEventListener('submit', function (e) {
     e.preventDefault();
-    var s = scelte();
     if (paga.disabled) return;
+    var s = scelte();
     // Le scelte viaggiano con il pagamento e tornano nell'email di conferma.
     var rif = 'g1-' + s.a1341 + '-' + s.ia + '-' + s.inizio;
     location.href = 'https://buy.stripe.com/' + codice + '?client_reference_id=' + encodeURIComponent(rif);
