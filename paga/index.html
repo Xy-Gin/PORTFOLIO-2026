@@ -37,10 +37,11 @@
   .spunta{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid rgba(255,255,255,.4);display:grid;place-items:center;transition:all .15s}
   .scelta.radio .spunta{border-radius:50%}
   .spunta svg{width:15px;height:15px;opacity:0;transition:opacity .15s}
-  .scelta:has(input:checked){border-color:var(--ok);background:var(--okbg)}
-  .scelta:has(input:checked) .spunta{background:var(--ok);border-color:var(--ok)}
+  .scelta:has(input:checked){border-color:var(--yellow);background:rgba(255,255,0,.10);box-shadow:0 0 18px rgba(255,255,0,.28)}
+  .scelta:has(input:checked) .spunta{background:var(--yellow);border-color:var(--yellow)}
   .scelta:has(input:checked) .spunta svg{opacity:1}
   .scelta:has(input:focus-visible){outline:3px solid rgba(255,255,0,.5);outline-offset:2px}
+  .nota{color:var(--muted);font-size:.86rem;margin:-2px 0 10px}
   .testo strong{display:block;font-size:1.02rem}
   .testo small{display:block;color:var(--muted);font-size:.86rem;margin-top:3px}
   .paga{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:32px;padding:19px 26px;border-radius:14px;background:var(--ok);color:#06210f;border:none;font:inherit;font-size:1.15rem;font-weight:800;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s;box-shadow:0 0 0 0 rgba(37,211,102,.5)}
@@ -70,53 +71,73 @@
     <p class="err" id="errore">Questo link di pagamento non è valido. Scrivi a <a href="mailto:gianni.automazioni@gmail.com">gianni.automazioni@gmail.com</a>.</p>
 
     <h1>Ultimo passo prima di pagare</h1>
-    <p class="intro">Tocca le condizioni per confermarle: diventano verdi e si sblocca il pagamento. Trovi tutto nei <a href="/termini/" target="_blank" rel="noopener">Termini e condizioni</a>.</p>
+    <p class="intro">Tocca le condizioni per confermarle: si illuminano di giallo e si sblocca il pagamento. Trovi tutto nei <a href="/termini/" target="_blank" rel="noopener">Termini e condizioni</a>.</p>
 
     <form id="f">
-      <h2><b>1</b>Approvazione delle clausole</h2>
+      <h2><b>1</b>Dichiarazioni del Committente</h2>
+      <div class="scelte">
+        <label class="scelta">
+          <input type="checkbox" name="d1" value="si">
+          <span class="spunta"><svg viewBox="0 0 16 16" fill="none" stroke="#000" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
+          <span class="testo"><strong>1. Ho letto le Condizioni Generali e gli Allegati, li accetto e ho ricevuto l'informativa privacy.</strong><small>So che i lavori partono dopo il pagamento, che il Fornitore può aiutarsi con strumenti di intelligenza artificiale (art. 6), che gli adempimenti legali della mia attività restano miei e che nessuno può garantire in anticipo risultati di vendita o il funzionamento di servizi esterni.</small></span>
+        </label>
+        <label class="scelta">
+          <input type="checkbox" name="d2" value="si">
+          <span class="spunta"><svg viewBox="0 0 16 16" fill="none" stroke="#000" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
+          <span class="testo"><strong>2. I materiali che invio (testi, foto, loghi, dati, video) sono miei o ho il permesso di usarli, e ne tengo una copia.</strong><small>Se qualcuno dovesse contestarli, me ne occupo io e il Fornitore non ne risponde.</small></span>
+        </label>
+        <label class="scelta">
+          <input type="checkbox" name="d3" value="si">
+          <span class="spunta"><svg viewBox="0 0 16 16" fill="none" stroke="#000" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
+          <span class="testo"><strong>3. Le informazioni che ho dato sono corrette e userò il lavoro ricevuto in modo lecito.</strong></span>
+        </label>
+      </div>
+
+      <h2><b>2</b>Approvazione specifica (artt. 1341 e 1342 c.c.)</h2>
       <div class="scelte">
         <label class="scelta">
           <input type="checkbox" name="a1341" value="approvo">
-          <span class="spunta"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
-          <span class="testo"><strong>Approvo specificamente gli artt. 2-11 e 13</strong><small>Ai sensi degli artt. 1341-1342 c.c.: pagamento anticipato, tempi, proprietà, garanzie, rinnovo del canone, limiti di responsabilità, recesso e foro. <a href="/termini/#clausole" target="_blank" rel="noopener">Leggi le clausole</a></small></span>
+          <span class="spunta"><svg viewBox="0 0 16 16" fill="none" stroke="#000" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
+          <span class="testo"><strong>Approvo specificamente gli artt. 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 e 13.</strong><small>Con una scelta separata e distinta dall'accettazione dei Termini, approvo specificamente gli artt. 2 (pagamento anticipato, interessi, sospensione), 3 (manleva e chiusura per mancata collaborazione), 4 (tempi indicativi e accettazione tacita), 5 (riserva di proprietà e portfolio), 6 (limite di garanzia sui contenuti di IA), 7 (manleva sui dati di terzi), 8 (rinnovo tacito, aggiornamento del canone, sospensione), 9 (esclusioni per servizi di terzi), 10 (limitazione di responsabilità), 11 (recesso e clausola risolutiva) e 13 (divieto di cessione e foro competente). Per i Committenti privati restano comunque fermi i diritti e le tutele del Codice del Consumo, che questa approvazione non riduce. <a href="/termini/#clausole" target="_blank" rel="noopener">Leggi le clausole</a></small></span>
         </label>
       </div>
 
-      <h2><b>2</b>Uso dell'intelligenza artificiale (art. 6)</h2>
+      <h2><b>3</b>Intelligenza artificiale (dichiarazione 4)</h2>
+      <p class="nota">Il Fornitore usa abbonamenti a pagamento con l'addestramento dei modelli disattivato e, sugli strumenti in cui non si può disattivare, carica solo materiali senza dati personali.</p>
       <div class="scelte">
         <label class="scelta radio">
           <input type="radio" name="ia" value="autorizzo">
-          <span class="spunta"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
-          <span class="testo"><strong>Autorizzo</strong><small>Strumenti di IA sui miei materiali e dati, solo per il mio progetto.</small></span>
+          <span class="spunta"><svg viewBox="0 0 16 16" fill="none" stroke="#000" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
+          <span class="testo"><strong>4. Autorizzo il Fornitore a usare strumenti di intelligenza artificiale</strong><small>sui materiali e sui dati personali che gli invio, solo per realizzare il mio progetto e alle condizioni dell'art. 6.</small></span>
         </label>
         <label class="scelta radio">
           <input type="radio" name="ia" value="nonautorizzo">
-          <span class="spunta"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
-          <span class="testo"><strong>Non autorizzo</strong></span>
+          <span class="spunta"><svg viewBox="0 0 16 16" fill="none" stroke="#000" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
+          <span class="testo"><strong>4. Non autorizzo il Fornitore a usare strumenti di intelligenza artificiale</strong><small>sui materiali e sui dati personali che gli invio.</small></span>
         </label>
       </div>
 
-      <h2><b>3</b>Chi sei e quando iniziare (art. 12)</h2>
+      <h2><b>4</b>Committente privato (dichiarazione 5)</h2>
       <div class="scelte">
         <label class="scelta radio">
           <input type="radio" name="inizio" value="impresa">
-          <span class="spunta"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
-          <span class="testo"><strong>Impresa o professionista</strong></span>
+          <span class="spunta"><svg viewBox="0 0 16 16" fill="none" stroke="#000" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
+          <span class="testo"><strong>Non sono un privato: sono un'impresa o un professionista</strong></span>
         </label>
         <label class="scelta radio">
           <input type="radio" name="inizio" value="privatosubito">
-          <span class="spunta"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
-          <span class="testo"><strong>Privato: iniziate subito</strong><small>Se recedo entro 14 giorni pago solo il lavoro già fatto; a lavoro finito non posso più recedere.</small></span>
+          <span class="spunta"><svg viewBox="0 0 16 16" fill="none" stroke="#000" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
+          <span class="testo"><strong>5. Sono un privato e chiedo di iniziare subito i lavori</strong><small>So che, se cambio idea, pago solo il lavoro già fatto e che, una volta completato il lavoro, non posso più recedere (art. 12).</small></span>
         </label>
         <label class="scelta radio">
           <input type="radio" name="inizio" value="privatoattendo">
-          <span class="spunta"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
-          <span class="testo"><strong>Privato: attendo i 14 giorni</strong><small>I lavori iniziano alla fine dei 14 giorni per il recesso.</small></span>
+          <span class="spunta"><svg viewBox="0 0 16 16" fill="none" stroke="#000" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
+          <span class="testo"><strong>Sono un privato e non chiedo l'inizio immediato</strong><small>I lavori iniziano alla scadenza dei 14 giorni previsti per il recesso (art. 12).</small></span>
         </label>
       </div>
 
       <button class="paga" id="paga" type="submit" disabled>Paga ora</button>
-      <p class="manca" id="manca">Conferma le 3 voci per continuare.</p>
+      <p class="manca" id="manca">Conferma tutte le voci per continuare.</p>
       <p class="sicuro"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Pagamento sicuro con Stripe · carta, Apple Pay, Google Pay, Satispay e altri</p>
     </form>
   </main>
@@ -142,6 +163,7 @@
   var manca = document.getElementById('manca');
   function scelte() {
     return {
+      dich: f.d1.checked && f.d2.checked && f.d3.checked,
       a1341: f.a1341.checked ? 'approvo' : '',
       ia: (f.querySelector('input[name=ia]:checked') || {}).value || '',
       inizio: (f.querySelector('input[name=inizio]:checked') || {}).value || ''
@@ -149,9 +171,9 @@
   }
   function aggiorna() {
     var s = scelte();
-    var pronti = [s.a1341, s.ia, s.inizio].filter(Boolean).length;
-    paga.disabled = !(valido && pronti === 3);
-    manca.textContent = pronti === 3 ? 'Tutto confermato: ora inserisci i tuoi dati e paga.' : 'Conferma le 3 voci per continuare (' + pronti + ' di 3).';
+    var pronti = [f.d1.checked, f.d2.checked, f.d3.checked, s.a1341, s.ia, s.inizio].filter(Boolean).length;
+    paga.disabled = !(valido && pronti === 6);
+    manca.textContent = pronti === 6 ? 'Tutto confermato: ora inserisci i tuoi dati e paga.' : 'Conferma tutte le voci per continuare (' + pronti + ' di 6).';
   }
   f.addEventListener('change', aggiorna);
   f.addEventListener('submit', function (e) {
