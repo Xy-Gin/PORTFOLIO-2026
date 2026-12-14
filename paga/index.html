@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Conferma e paga — Gianni.automazioni</title>
+<link rel="stylesheet" href="/fonts/site.css">
+<style>
+  :root{--bg:#f6f2ea;--ink:#1d1a16;--muted:#6f675c;--line:rgba(29,26,22,.14);--accent:#c8553d;--card:#fffdf8;--ok:#1f9d55;--okbg:#e8f5ee}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent)}
+  .wrap{width:min(640px,92vw);margin:0 auto}
+  header{padding:28px 0}
+  .mark{font-family:Fraunces,serif;font-weight:600;font-size:1.2rem;text-decoration:none;color:var(--ink)}
+  .mark span{color:var(--accent)}
+  main{padding:3vh 0 8vh}
+  h1{font-family:Fraunces,serif;font-weight:300;font-size:clamp(2rem,5vw,2.8rem);line-height:1.1;letter-spacing:-.02em}
+  .intro{color:var(--muted);margin:12px 0 26px}
+  h2{font-size:1rem;font-weight:600;margin:26px 0 10px}
+  .scelte{display:grid;gap:10px}
+  .scelta{position:relative;display:flex;gap:14px;align-items:flex-start;padding:16px 18px;background:var(--card);border:2px solid var(--line);border-radius:14px;cursor:pointer;transition:border-color .15s,background .15s}
+  .scelta:hover{border-color:rgba(29,26,22,.35)}
+  .scelta input{position:absolute;opacity:0;pointer-events:none}
+  .spunta{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid rgba(29,26,22,.35);display:grid;place-items:center;margin-top:1px;transition:all .15s}
+  .scelta.radio .spunta{border-radius:50%}
+  .spunta svg{width:14px;height:14px;opacity:0;transition:opacity .15s}
+  .scelta:has(input:checked){border-color:var(--ok);background:var(--okbg)}
+  .scelta:has(input:checked) .spunta{background:var(--ok);border-color:var(--ok)}
+  .scelta:has(input:checked) .spunta svg{opacity:1}
+  .scelta:has(input:focus-visible){outline:3px solid rgba(31,157,85,.35);outline-offset:2px}
+  .testo strong{display:block}
+  .testo small{display:block;color:var(--muted);font-size:.86rem;margin-top:3px}
+  .paga{display:block;width:100%;margin-top:30px;padding:17px 26px;border-radius:14px;background:var(--ok);color:#fff;border:none;font:inherit;font-size:1.1rem;font-weight:600;cursor:pointer;transition:opacity .15s}
+  .paga:disabled{background:#b9b2a6;cursor:not-allowed}
+  .manca{color:var(--muted);font-size:.86rem;text-align:center;margin-top:10px}
+  .err{background:#fbe9e5;border:1px solid #e7b7ab;border-radius:12px;padding:14px 16px;margin-bottom:20px;display:none}
+  footer{padding:30px 0 40px;text-align:center;font-size:.84rem;color:var(--muted)}
+  footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><a class="mark" href="/">Gianni.automazioni<span>.</span></a></header>
+  <main>
+    <h1>Prima di pagare</h1>
+    <p class="intro">Tocca le condizioni per confermarle: diventano verdi. Poi passi al pagamento sicuro con Stripe. Trovi tutto nei <a href="/termini/" target="_blank" rel="noopener">Termini e condizioni</a>.</p>
+    <p class="err" id="errore">Questo link di pagamento non è valido. Scrivi a <a href="mailto:gianni.automazioni@gmail.com">gianni.automazioni@gmail.com</a>.</p>
+
+    <form id="f">
+      <h2>1. Approvazione delle clausole</h2>
+      <div class="scelte">
+        <label class="scelta">
+          <input type="checkbox" name="a1341" value="approvo">
+          <span class="spunta"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
+          <span class="testo"><strong>Approvo specificamente gli artt. 2-11 e 13</strong><small>Ai sensi degli artt. 1341-1342 c.c.: pagamento anticipato, tempi, proprietà, garanzie, rinnovo del canone, limiti di responsabilità, recesso e foro. <a href="/termini/#clausole" target="_blank" rel="noopener">Leggi le clausole</a></small></span>
+        </label>
+      </div>
+
+      <h2>2. Uso dell'intelligenza artificiale (art. 6)</h2>
+      <div class="scelte">
+        <label class="scelta radio">
+          <input type="radio" name="ia" value="autorizzo">
+          <span class="spunta"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
+          <span class="testo"><strong>Autorizzo</strong><small>Strumenti di IA sui miei materiali e dati, solo per il mio progetto.</small></span>
+        </label>
+        <label class="scelta radio">
+          <input type="radio" name="ia" value="nonautorizzo">
+          <span class="spunta"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
+          <span class="testo"><strong>Non autorizzo</strong></span>
+        </label>
+      </div>
+
+      <h2>3. Chi sei e quando iniziare (art. 12)</h2>
+      <div class="scelte">
+        <label class="scelta radio">
+          <input type="radio" name="inizio" value="impresa">
+          <span class="spunta"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
+          <span class="testo"><strong>Impresa o professionista</strong></span>
+        </label>
+        <label class="scelta radio">
+          <input type="radio" name="inizio" value="privatosubito">
+          <span class="spunta"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
+          <span class="testo"><strong>Privato: iniziate subito</strong><small>Se recedo entro 14 giorni pago solo il lavoro già fatto; a lavoro finito non posso più recedere.</small></span>
+        </label>
+        <label class="scelta radio">
+          <input type="radio" name="inizio" value="privatoattendo">
+          <span class="spunta"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
+          <span class="testo"><strong>Privato: attendo i 14 giorni</strong><small>I lavori iniziano alla fine dei 14 giorni per il recesso.</small></span>
+        </label>
+      </div>
+
+      <button class="paga" id="paga" type="submit" disabled>Vai al pagamento</button>
+      <p class="manca" id="manca">Conferma le 3 voci per continuare.</p>
+    </form>
+  </main>
+</div>
+<footer>© <span id="y"></span> Luca Bagnarol · Gianni.automazioni · P.IVA 02009930930 · <a href="/privacy/">Privacy</a> · <a href="/termini/">Termini</a></footer>
+<script>
+  document.getElementById('y').textContent = new Date().getFullYear();
+  // Il link Stripe arriva come ?l=<codice> (la parte dopo buy.stripe.com/).
+  var codice = new URLSearchParams(location.search).get('l') || '';
+  var valido = /^[A-Za-z0-9]{6,64}$/.test(codice);
+  var f = document.getElementById('f');
+  var paga = document.getElementById('paga');
+  var manca = document.getElementById('manca');
+  if (!valido) document.getElementById('errore').style.display = 'block';
+
+  function scelte() {
+    return {
+      a1341: f.a1341.checked ? 'approvo' : '',
+      ia: (f.querySelector('input[name=ia]:checked') || {}).value || '',
+      inizio: (f.querySelector('input[name=inizio]:checked') || {}).value || ''
+    };
+  }
+  function aggiorna() {
+    var s = scelte();
+    var pronti = [s.a1341, s.ia, s.inizio].filter(Boolean).length;
+    paga.disabled = !(valido && pronti === 3);
+    manca.textContent = pronti === 3 ? 'Ora inserisci i tuoi dati e paga su Stripe.' : 'Conferma le 3 voci per continuare (' + pronti + ' di 3).';
+  }
+  f.addEventListener('change', aggiorna);
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var s = scelte();
+    if (paga.disabled) return;
+    // Le scelte viaggiano con il pagamento e tornano nell'email di conferma.
+    var rif = 'g1-' + s.a1341 + '-' + s.ia + '-' + s.inizio;
+    location.href = 'https://buy.stripe.com/' + codice + '?client_reference_id=' + encodeURIComponent(rif);
+  });
+  aggiorna();
+</script>
+</body>
+</html>
