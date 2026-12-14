@@ -48,7 +48,7 @@
       <input type="hidden" name="session_id" id="session_id">
       <div class="radio">
         <label><input type="radio" name="tipo" value="privato" required> Privato</label>
-        <label><input type="radio" name="tipo" value="impresa"> Impresa o P.IVA</label>
+        <label><input type="radio" name="tipo" value="impresa"> Impresa o ente</label>
       </div>
       <div class="solo-privato">
         <label for="cf">Codice fiscale</label>
@@ -57,8 +57,10 @@
       <div class="solo-impresa">
         <label for="den">Ragione sociale</label>
         <input type="text" id="den" name="denominazione" maxlength="120">
-        <label for="piva">Partita IVA</label>
+        <label for="piva">Partita IVA (se c'è)</label>
         <input type="text" id="piva" name="partita_iva" maxlength="13" inputmode="numeric">
+        <label for="cfi">Codice fiscale (se non c'è la partita IVA)</label>
+        <input type="text" id="cfi" name="codice_fiscale_ente" maxlength="16" autocomplete="off">
         <label for="ind">Indirizzo della sede (via e numero)</label>
         <input type="text" id="ind" name="indirizzo" maxlength="120">
         <div class="riga">
@@ -80,11 +82,15 @@
   var f = document.getElementById('f');
   if (!/^cs_(live|test)_[A-Za-z0-9]+$/.test(s)) { document.getElementById('noref').style.display = 'block'; f.style.display = 'none'; }
   document.getElementById('session_id').value = s;
+  f.addEventListener('submit', function (e) {
+    if (f.tipo.value === 'impresa' && !f.partita_iva.value.trim() && !f.codice_fiscale_ente.value.trim()) {
+      e.preventDefault(); alert('Indica la partita IVA oppure il codice fiscale.');
+    }
+  });
   f.addEventListener('change', function () {
     var impresa = f.tipo.value === 'impresa', privato = f.tipo.value === 'privato';
     f.classList.toggle('impresa', impresa);
     f.classList.toggle('privato', privato);
-    document.getElementById('piva').required = impresa;
     ['den','ind','cap','citta'].forEach(function (id) { document.getElementById(id).required = impresa; });
     document.getElementById('cf').required = privato;
   });
