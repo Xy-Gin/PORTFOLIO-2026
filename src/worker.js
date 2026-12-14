@@ -150,7 +150,7 @@ async function inviaConferma(sessione, quando, env) {
     ...righe.map(([k, v]) => `- ${k}: ${v}`),
     "",
     ...(notaRecesso ? [notaRecesso, ""] : []),
-    "Per la fattura elettronica mi servono ancora codice fiscale e, se sei un'impresa, partita IVA e codice SDI o PEC. Puoi indicarli qui in meno di un minuto (se lo hai già fatto, ignora questo passaggio):",
+    "Per la fattura elettronica mi servono ancora il codice fiscale se sei un privato, oppure ragione sociale e partita IVA (più codice SDI o PEC, se li hai) se sei un'impresa o un professionista. Puoi indicarli qui in meno di un minuto (se lo hai già fatto, ignora questo passaggio):",
     linkDati,
     "",
     "Ti contatterò a breve per iniziare. Per qualsiasi domanda puoi rispondere a questa email.",
@@ -172,7 +172,7 @@ async function inviaConferma(sessione, quando, env) {
     )
     .join("")}</table>
 ${notaRecesso ? `<p>${esc(notaRecesso)}</p>` : ""}
-<p>Per la fattura elettronica mi servono ancora codice fiscale e, se sei un'impresa, partita IVA e codice SDI o PEC. Puoi indicarli in meno di un minuto (se lo hai già fatto, ignora questo passaggio):</p>
+<p>Per la fattura elettronica mi servono ancora il codice fiscale se sei un privato, oppure ragione sociale e partita IVA (più codice SDI o PEC, se li hai) se sei un'impresa o un professionista. Puoi indicarli in meno di un minuto (se lo hai già fatto, ignora questo passaggio):</p>
 <p><a href="${esc(linkDati)}" style="display:inline-block;padding:11px 20px;border-radius:999px;background:#1d1a16;color:#f6f2ea;text-decoration:none">Inserisci i dati per la fattura</a></p>
 <p>Ti contatterò a breve per iniziare. Per qualsiasi domanda puoi rispondere a questa email.</p>
 <p style="color:#6f675c;font-size:13px">Luca Bagnarol · Gianni.automazioni<br>P.IVA 02009930930 · Viale San Giovanni 88/1, 33078 San Vito al Tagliamento (PN)<br>
@@ -221,19 +221,24 @@ async function gestisciDatiFatturazione(request, env) {
 
   const sessionId = campo("session_id", 200);
   const tipo = campo("tipo") === "impresa" ? "impresa" : "privato";
-  const cf = campo("codice_fiscale", 16).toUpperCase();
-  const piva = campo("partita_iva", 13).toUpperCase();
+  const cf = campo("codice_fiscale", 16).toUpperCase().replace(/\s/g, "");
+  const denominazione = campo("denominazione");
+  const piva = campo("partita_iva", 13).toUpperCase().replace(/\s/g, "").replace(/^IT/, "");
+  const cfImpresa = campo("codice_fiscale_impresa", 16).toUpperCase().replace(/\s/g, "");
+  const sede = campo("sede", 200);
   const sdi = campo("codice_sdi", 7).toUpperCase();
   const pec = campo("pec");
   const referente = campo("referente");
 
   const errori = [];
   if (!/^cs_(live|test)_[A-Za-z0-9]+$/.test(sessionId)) errori.push("riferimento del pagamento mancante");
-  if (!/^([A-Z0-9]{16}|[0-9]{11})$/.test(cf)) errori.push("codice fiscale non valido");
-  if (tipo === "impresa") {
-    if (!/^(IT)?[0-9]{11}$/.test(piva)) errori.push("partita IVA non valida");
-    if (!sdi && !pec) errori.push("serve il codice SDI oppure la PEC");
-    if (sdi && !/^[A-Z0-9]{6,7}$/.test(sdi)) errori.push("codice SDI non valido");
+  if (tipo === "privato") {
+    if (!/^[A-Z0-9]{16}$/.test(cf)) errori.push("codice fiscale non valido (16 caratteri)");
+  } else {
+    if (!denominazione) errori.push("ragione sociale mancante");
+    if (!/^[0-9]{11}$/.test(piva)) errori.push("partita IVA non valida (11 cifre)");
+    if (cfImpresa && !/^([A-Z0-9]{16}|[0-9]{11})$/.test(cfImpresa)) errori.push("codice fiscale non valido");
+    if (sdi && !/^[A-Z0-9]{7}$/.test(sdi)) errori.push("codice SDI non valido (7 caratteri)");
   }
   if (errori.length) {
     return new Response(
@@ -242,15 +247,25 @@ async function gestisciDatiFatturazione(request, env) {
     );
   }
 
-  const righe = [
-    ["Riferimento pagamento Stripe", sessionId],
-    ["Tipo", tipo === "impresa" ? "Impresa o professionista" : "Privato"],
-    ["Codice fiscale", cf],
-    tipo === "impresa" ? ["Partita IVA", piva] : null,
-    tipo === "impresa" ? ["Codice SDI", sdi || "—"] : null,
-    tipo === "impresa" ? ["PEC", pec || "—"] : null,
-    ["Referente", referente || "—"],
-  ].filter(Boolean);
+  // Righe già nell'ordine dei campi della fattura elettronica (cessionario/committente).
+  const righe =
+    tipo === "privato"
+      ? [
+          ["Tipo", "Privato (consumatore)"],
+          ["Codice fiscale", cf],
+          ["Codice destinatario", "0000000"],
+        ]
+      : [
+          ["Tipo", "Impresa o professionista"],
+          ["Denominazione", denominazione],
+          ["Partita IVA", `IT${piva}`],
+          ["Codice fiscale", cfImpresa || piva],
+          ["Sede", sede || "come indirizzo di fatturazione su Stripe"],
+          ["Codice destinatario", sdi || "0000000"],
+          ["PEC destinatario", sdi ? "—" : pec || "—"],
+        ];
+  righe.unshift(["Riferimento pagamento Stripe", sessionId]);
+  righe.push(["Referente", referente || "—"]);
 
   try {
     await WorkerMailer.send(smtp(env), {
