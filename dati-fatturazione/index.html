@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Dati per la fattura — Luca Bagnarol</title>
+<link rel="stylesheet" href="/fonts/site.css">
+<style>
+  :root{--bg:#f6f2ea;--ink:#1d1a16;--muted:#6f675c;--line:rgba(29,26,22,.14);--accent:#c8553d;--card:#fffdf8}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent)}
+  .wrap{width:min(640px,90vw);margin:0 auto}
+  header{padding:28px 0}
+  .mark{font-family:Fraunces,serif;font-weight:600;font-size:1.2rem;text-decoration:none;color:var(--ink)}
+  .mark span{color:var(--accent)}
+  main{padding:4vh 0 10vh}
+  h1{font-family:Fraunces,serif;font-weight:300;font-size:clamp(2rem,5vw,3rem);line-height:1.1;letter-spacing:-.02em}
+  p{margin:12px 0}
+  .intro{color:var(--muted)}
+  form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:24px}
+  fieldset{border:none;margin:0 0 18px}
+  legend{font-weight:600;margin-bottom:8px}
+  label{display:block;font-size:.92rem;margin:14px 0 6px}
+  .radio{display:flex;gap:18px;flex-wrap:wrap}
+  .radio label{display:flex;gap:8px;align-items:center;margin:0;font-size:1rem}
+  input[type=text],input[type=email],input[type=tel]{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+  .hint{color:var(--muted);font-size:.85rem;margin-top:4px}
+  .solo-impresa,.solo-privato{display:none}
+  form.impresa .solo-impresa,form.privato .solo-privato{display:block}
+  .hp{position:absolute;left:-9999px}
+  button{margin-top:22px;padding:13px 26px;border-radius:999px;background:var(--ink);color:var(--bg);border:none;font:inherit;cursor:pointer}
+  .err{color:#a33;display:none}
+  footer{padding:30px 0 40px;text-align:center;font-size:.84rem;color:var(--muted)}
+  footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><a class="mark" href="/">Luca Bagnarol<span>.</span></a></header>
+  <main>
+    <h1>Dati per la fattura</h1>
+    <p class="intro">Grazie per il pagamento. Per emettere la fattura elettronica mi servono ancora pochi dati: nome, email e indirizzo li ho già dalla pagina di pagamento. Ci vuole meno di un minuto.</p>
+    <p class="err" id="noref">Questo link non contiene il riferimento del pagamento. Usa il link che trovi nell'email di conferma, oppure scrivi a <a href="mailto:gianni.automazioni@gmail.com">gianni.automazioni@gmail.com</a>.</p>
+    <form id="f" method="post" action="/api/dati-fatturazione">
+      <input type="hidden" name="session_id" id="session_id">
+      <fieldset>
+        <legend>Chi riceve la fattura?</legend>
+        <div class="radio">
+          <label><input type="radio" name="tipo" value="privato" required> Privato</label>
+          <label><input type="radio" name="tipo" value="impresa"> Impresa o professionista</label>
+        </div>
+      </fieldset>
+      <div class="solo-privato">
+        <label for="cf">Codice fiscale</label>
+        <input type="text" id="cf" name="codice_fiscale" maxlength="16" autocomplete="off">
+        <p class="hint">È l'unico dato che serve: la fattura arriva nella tua area riservata dell'Agenzia delle Entrate e te ne mando una copia per email.</p>
+      </div>
+      <div class="solo-impresa">
+        <label for="den">Ragione sociale o nome dell'attività</label>
+        <input type="text" id="den" name="denominazione" maxlength="120">
+        <label for="piva">Partita IVA</label>
+        <input type="text" id="piva" name="partita_iva" maxlength="13" inputmode="numeric">
+        <label for="cfi">Codice fiscale, solo se diverso dalla partita IVA</label>
+        <input type="text" id="cfi" name="codice_fiscale_impresa" maxlength="16" autocomplete="off">
+        <p class="hint">Per ditte individuali e professionisti di solito è il codice fiscale personale del titolare.</p>
+        <label for="sede">Sede legale, solo se diversa dall'indirizzo inserito nel pagamento</label>
+        <input type="text" id="sede" name="sede" maxlength="200">
+        <label for="sdi">Codice destinatario SDI (facoltativo)</label>
+        <input type="text" id="sdi" name="codice_sdi" maxlength="7">
+        <label for="pec">oppure PEC (facoltativa)</label>
+        <input type="email" id="pec" name="pec">
+        <p class="hint">Se non hai né codice SDI né PEC lascia vuoto: la fattura arriva comunque nella tua area riservata dell'Agenzia delle Entrate.</p>
+      </div>
+      <label for="ref">Referente per i lavori (nome e telefono, facoltativo)</label>
+      <input type="text" id="ref" name="referente" maxlength="120">
+      <div class="hp" aria-hidden="true"><label>Lascia vuoto <input type="text" name="sito_web" tabindex="-1" autocomplete="off"></label></div>
+      <button type="submit">Invia i dati</button>
+      <p class="hint">I dati servono solo per la fattura e per il contratto, come spiegato nell'<a href="/privacy/">informativa sulla privacy</a>.</p>
+    </form>
+  </main>
+</div>
+<footer>© <span id="y"></span> Luca Bagnarol · P.IVA 02009930930 · <a href="/privacy/">Informativa sulla privacy</a> · <a href="/termini/">Termini di servizio</a></footer>
+<script>
+  document.getElementById('y').textContent = new Date().getFullYear();
+  var s = new URLSearchParams(location.search).get('session_id') || '';
+  var f = document.getElementById('f');
+  if (!/^cs_(live|test)_[A-Za-z0-9]+$/.test(s)) { document.getElementById('noref').style.display = 'block'; f.style.display = 'none'; }
+  document.getElementById('session_id').value = s;
+  f.addEventListener('change', function () {
+    var impresa = f.tipo.value === 'impresa', privato = f.tipo.value === 'privato';
+    f.classList.toggle('impresa', impresa);
+    f.classList.toggle('privato', privato);
+    document.getElementById('piva').required = impresa;
+    document.getElementById('den').required = impresa;
+    document.getElementById('cf').required = privato;
+  });
+</script>
+</body>
+</html>

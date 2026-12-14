@@ -8,8 +8,8 @@
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
-    // Solo il webhook passa dal codice; tutte le altre pagine sono servite direttamente.
-    "run_worker_first": ["/api/stripe-webhook"]
+    // Solo gli indirizzi /api/ passano dal codice; tutte le altre pagine sono servite direttamente.
+    "run_worker_first": ["/api/*"]
   },
   "vars": {
     "GMAIL_USER": "gianni.automazioni@gmail.com",
