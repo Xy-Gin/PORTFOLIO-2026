@@ -145,15 +145,17 @@ async function inviaConferma(sessione, quando, env) {
   const testo = [
     `Gentile ${nome},`,
     "",
-    "grazie per il pagamento. Con questa email ti confermo la conclusione del contratto e ti invio, in allegato, una copia in PDF dei Termini di servizio che hai accettato. Quella versione resta valida per questo contratto anche se la pagina online viene aggiornata in seguito.",
+    "grazie per il pagamento!",
+    "",
+    "Ultimo passo: inserisci i dati per la fattura (meno di un minuto). Se lo hai già fatto, ignora questo passaggio.",
+    linkDati,
+    "",
+    "Con questa email ti confermo la conclusione del contratto e ti invio, in allegato, una copia in PDF dei Termini di servizio che hai accettato. Quella versione resta valida per questo contratto anche se la pagina online viene aggiornata in seguito.",
     "",
     "Riepilogo",
     ...righe.map(([k, v]) => `- ${k}: ${v}`),
     "",
     ...(notaRecesso ? [notaRecesso, ""] : []),
-    "Per la fattura mi manca solo il codice fiscale (privati) oppure ragione sociale, codice fiscale o P.IVA e sede (imprese ed enti). Puoi indicarli qui in meno di un minuto (se lo hai già fatto, ignora questo passaggio):",
-    linkDati,
-    "",
     "Ti contatterò a breve per iniziare. Per qualsiasi domanda puoi rispondere a questa email.",
     "",
     "Luca Bagnarol · Gianni.automazioni",
@@ -164,7 +166,13 @@ async function inviaConferma(sessione, quando, env) {
 
   const html = `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.55;color:#1d1a16;max-width:620px">
 <p>Gentile ${esc(nome)},</p>
-<p>grazie per il pagamento. Con questa email ti confermo la conclusione del contratto e ti invio, in allegato, una copia in PDF dei <strong>Termini di servizio</strong> che hai accettato. Quella versione resta valida per questo contratto anche se la pagina online viene aggiornata in seguito.</p>
+<p style="font-size:22px;font-weight:bold;margin:18px 0 6px">Grazie per il pagamento!</p>
+<p style="margin:0 0 18px">Ultimo passo: inserisci i dati per la fattura. Ci vuole meno di un minuto.</p>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 8px"><tr><td align="center" bgcolor="#1f9d55" style="border-radius:12px">
+<a href="${esc(linkDati)}" style="display:block;padding:18px 34px;font-size:19px;font-weight:bold;color:#ffffff;text-decoration:none;border-radius:12px;background:#1f9d55">Inserisci i dati per la fattura</a>
+</td></tr></table>
+<p style="color:#6f675c;font-size:13px;margin:0 0 24px">Se lo hai già fatto, ignora questo passaggio.</p>
+<p>Con questa email ti confermo la conclusione del contratto e ti invio, in allegato, una copia in PDF dei <strong>Termini di servizio</strong> che hai accettato. Quella versione resta valida per questo contratto anche se la pagina online viene aggiornata in seguito.</p>
 <h3 style="margin:22px 0 8px">Riepilogo</h3>
 <table style="border-collapse:collapse;width:100%">${righe
     .map(
@@ -173,8 +181,6 @@ async function inviaConferma(sessione, quando, env) {
     )
     .join("")}</table>
 ${notaRecesso ? `<p>${esc(notaRecesso)}</p>` : ""}
-<p>Per la fattura mi manca solo il codice fiscale (privati) oppure ragione sociale, codice fiscale o P.IVA e sede (imprese ed enti). Puoi indicarli in meno di un minuto (se lo hai già fatto, ignora questo passaggio):</p>
-<p><a href="${esc(linkDati)}" style="display:inline-block;padding:11px 20px;border-radius:999px;background:#1d1a16;color:#f6f2ea;text-decoration:none">Inserisci i dati per la fattura</a></p>
 <p>Ti contatterò a breve per iniziare. Per qualsiasi domanda puoi rispondere a questa email.</p>
 <p style="color:#6f675c;font-size:13px">Luca Bagnarol · Gianni.automazioni<br>P.IVA 02009930930 · Viale San Giovanni 88/1, 33078 San Vito al Tagliamento (PN)<br>
 <a href="${SITO}/termini/">Termini di servizio</a> · <a href="${SITO}/privacy/">Informativa privacy</a></p>
@@ -186,7 +192,7 @@ ${notaRecesso ? `<p>${esc(notaRecesso)}</p>` : ""}
       from: { name: "Luca Bagnarol · Gianni.automazioni", email: env.GMAIL_USER },
       to: { name: nome, email: cliente.email },
       bcc: env.COPIA_A ? [env.COPIA_A] : undefined,
-      subject: "Conferma del contratto e Termini di servizio accettati",
+      subject: "Grazie per il pagamento – conferma del contratto",
       text: testo,
       html,
       attachments: [
