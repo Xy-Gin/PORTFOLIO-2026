@@ -1,0 +1,20 @@
+{
+  // Configurazione del Worker che pubblica il sito.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "portfolio-2026",
+  "main": "src/worker.js",
+  "compatibility_date": "2025-09-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    // Solo il webhook passa dal codice; tutte le altre pagine sono servite direttamente.
+    "run_worker_first": ["/api/stripe-webhook"]
+  },
+  "vars": {
+    "GMAIL_USER": "gianni.automazioni@gmail.com",
+    "COPIA_A": "gianni.automazioni@gmail.com",
+    "TERMINI_PDF": "/termini/Termini_di_servizio_2026-12-14.pdf"
+  },
+  "observability": { "enabled": true }
+}
