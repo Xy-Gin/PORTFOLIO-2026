@@ -150,7 +150,7 @@ async function inviaConferma(sessione, quando, env) {
     ...righe.map(([k, v]) => `- ${k}: ${v}`),
     "",
     ...(notaRecesso ? [notaRecesso, ""] : []),
-    "Per la fattura mi manca solo il codice fiscale (privati) oppure ragione sociale, partita IVA o codice fiscale e sede (imprese ed enti). Puoi indicarli qui in meno di un minuto (se lo hai già fatto, ignora questo passaggio):",
+    "Per la fattura mi manca solo il codice fiscale (privati) oppure ragione sociale, codice fiscale o P.IVA e sede (imprese ed enti). Puoi indicarli qui in meno di un minuto (se lo hai già fatto, ignora questo passaggio):",
     linkDati,
     "",
     "Ti contatterò a breve per iniziare. Per qualsiasi domanda puoi rispondere a questa email.",
@@ -172,7 +172,7 @@ async function inviaConferma(sessione, quando, env) {
     )
     .join("")}</table>
 ${notaRecesso ? `<p>${esc(notaRecesso)}</p>` : ""}
-<p>Per la fattura mi manca solo il codice fiscale (privati) oppure ragione sociale, partita IVA o codice fiscale e sede (imprese ed enti). Puoi indicarli in meno di un minuto (se lo hai già fatto, ignora questo passaggio):</p>
+<p>Per la fattura mi manca solo il codice fiscale (privati) oppure ragione sociale, codice fiscale o P.IVA e sede (imprese ed enti). Puoi indicarli in meno di un minuto (se lo hai già fatto, ignora questo passaggio):</p>
 <p><a href="${esc(linkDati)}" style="display:inline-block;padding:11px 20px;border-radius:999px;background:#1d1a16;color:#f6f2ea;text-decoration:none">Inserisci i dati per la fattura</a></p>
 <p>Ti contatterò a breve per iniziare. Per qualsiasi domanda puoi rispondere a questa email.</p>
 <p style="color:#6f675c;font-size:13px">Luca Bagnarol · Gianni.automazioni<br>P.IVA 02009930930 · Viale San Giovanni 88/1, 33078 San Vito al Tagliamento (PN)<br>
@@ -223,8 +223,7 @@ async function gestisciDatiFatturazione(request, env) {
   const tipo = campo("tipo") === "impresa" ? "impresa" : "privato";
   const cf = campo("codice_fiscale", 16).toUpperCase().replace(/\s/g, "");
   const denominazione = campo("denominazione");
-  const piva = campo("partita_iva", 13).toUpperCase().replace(/\s/g, "").replace(/^IT/, "");
-  const cfEnte = campo("codice_fiscale_ente", 16).toUpperCase().replace(/\s/g, "");
+  const cfPiva = campo("cf_piva", 16).toUpperCase().replace(/\s/g, "").replace(/^IT(?=[0-9]{11}$)/, "");
   const indirizzo = campo("indirizzo");
   const cap = campo("cap", 5);
   const citta = campo("citta", 80);
@@ -238,9 +237,7 @@ async function gestisciDatiFatturazione(request, env) {
     if (!/^[A-Z0-9]{16}$/.test(cf)) errori.push("codice fiscale non valido (16 caratteri)");
   } else {
     if (!denominazione) errori.push("ragione sociale mancante");
-    if (!piva && !cfEnte) errori.push("serve la partita IVA oppure il codice fiscale");
-    if (piva && !/^[0-9]{11}$/.test(piva)) errori.push("partita IVA non valida (11 cifre)");
-    if (cfEnte && !/^([A-Z0-9]{16}|[0-9]{11})$/.test(cfEnte)) errori.push("codice fiscale non valido");
+    if (!/^([0-9]{11}|[A-Z0-9]{16})$/.test(cfPiva)) errori.push("codice fiscale o P.IVA non valido (11 cifre o 16 caratteri)");
     if (!indirizzo || !citta) errori.push("indirizzo della sede incompleto");
     if (!/^[0-9]{5}$/.test(cap)) errori.push("CAP non valido (5 cifre)");
     if (sdi && !/^[A-Z0-9]{7}$/.test(sdi)) errori.push("codice SDI non valido (7 caratteri) o PEC senza @");
@@ -263,8 +260,7 @@ async function gestisciDatiFatturazione(request, env) {
       : [
           ["Tipo", "Impresa o ente"],
           ["Denominazione", denominazione],
-          ["Partita IVA", piva ? `IT${piva}` : "— (senza partita IVA)"],
-          ["Codice fiscale", cfEnte || "—"],
+          ["Codice fiscale o P.IVA", cfPiva],
           ["Sede", `${indirizzo}, ${cap} ${citta}`],
           ["Codice destinatario", sdi || "0000000"],
           ["PEC destinatario", pec || "—"],
