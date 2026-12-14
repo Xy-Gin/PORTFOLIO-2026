@@ -139,3 +139,30 @@ document.querySelectorAll('[data-company-link]').forEach(button=>{
 });
 }
 bindSite();
+
+// Prezzi cliccabili: aprono la pagina di conferma e pagamento (/paga/) del servizio.
+// l = codice del link Stripe (la parte dopo buy.stripe.com/). Se è vuoto il prezzo non è cliccabile.
+const PAGAMENTI=[
+  {l:'',p:'Sito web',e:'500',c:'20 €/mese'},
+  {l:'',p:'Software',e:'1.000',c:'200 €/mese'},
+  {l:'',p:'Gestione social media',e:'500',c:''},
+];
+document.querySelectorAll('[data-elevator]').forEach((button,i)=>{
+  const cfg=PAGAMENTI[i];
+  const prezzo=button.querySelector('[data-framer-name="Prezzi"] > div');
+  if(!cfg||!cfg.l||!prezzo)return;
+  const q=new URLSearchParams({l:cfg.l,p:cfg.p,e:cfg.e});
+  if(cfg.c)q.set('c',cfg.c);
+  const url='/paga/?'+q.toString();
+  prezzo.classList.add('prezzo-paga');
+  prezzo.setAttribute('role','link');
+  prezzo.setAttribute('title','Acquista');
+  const vai=e=>{
+    // Solo con l'ascensore aperto (prezzi visibili); altrimenti il clic apre l'ascensore come prima.
+    if(button.querySelector('[data-framer-name="Prezzi"]').getAttribute('aria-hidden')!=='false')return;
+    e.preventDefault();e.stopPropagation();
+    window.gianniAnalytics?.track('price_click',{service:cfg.p});
+    location.href=url;
+  };
+  prezzo.addEventListener('click',vai,true);
+});
