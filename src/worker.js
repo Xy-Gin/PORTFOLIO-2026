@@ -102,88 +102,98 @@ async function inviaConferma(sessione, quando, env) {
   const dataOra = new Intl.DateTimeFormat("it-IT", {
     timeZone: "Europe/Rome",
     dateStyle: "long",
-    timeStyle: "medium",
+    timeStyle: "short",
   }).format(new Date(quando * 1000));
-  const importo = new Intl.NumberFormat("it-IT", {
-    style: "currency",
-    currency: (sessione.currency || "eur").toUpperCase(),
-  }).format((sessione.amount_total || 0) / 100);
+  const euro = (centesimi) =>
+    new Intl.NumberFormat("it-IT", { style: "currency", currency: (sessione.currency || "eur").toUpperCase() }).format(
+      (centesimi || 0) / 100,
+    );
+  const importo = euro(sessione.amount_total);
 
   const risposte = (sessione.custom_fields || []).map((campo) => {
     const domanda = campo.label?.custom || campo.key;
     const valore = campo.dropdown?.value ?? campo.text?.value ?? campo.numeric?.value ?? "";
     const opzione = campo.dropdown?.options?.find((o) => o.value === valore);
-    return { domanda, risposta: opzione?.label || valore || "—" };
+    return { chiave: campo.key, domanda, risposta: opzione?.label || valore || "—" };
   });
   const sceltaInizio = (sessione.custom_fields || []).find((c) => c.key === "inizioimmediato")?.dropdown?.value;
   const privatoSubito = sceltaInizio === "privatosubito";
 
+  // Cosa ha comprato: righe d'ordine lette da Stripe (servono una chiave API in sola lettura).
+  const acquisti = (await leggiRighe(sessione.id, env)).map((r) => {
+    const ricorrente = r.price?.recurring;
+    const ogni = ricorrente ? periodo(ricorrente.interval, ricorrente.interval_count) : "";
+    return {
+      nome: (r.quantity > 1 ? `${r.quantity} × ` : "") + (r.description || "Servizio"),
+      prezzo: ricorrente ? `${euro(r.amount_total)} ${ogni}` : euro(r.amount_total),
+      abbonamento: Boolean(ricorrente),
+    };
+  });
+  const haAbbonamento = acquisti.some((x) => x.abbonamento) || sessione.mode === "subscription";
+
   const pdf = await env.ASSETS.fetch(new Request(new URL(env.TERMINI_PDF, "https://assets.local")));
   if (!pdf.ok) throw new Error(`PDF dei Termini non trovato: ${env.TERMINI_PDF}`);
   const pdfBase64 = base64(await pdf.arrayBuffer());
-
-  const righe = [
-    ["Committente", nome],
-    ["Email", cliente.email],
-    cliente.phone ? ["Telefono", cliente.phone] : null,
-    cliente.address ? ["Indirizzo di fatturazione", formattaIndirizzo(cliente.address)] : null,
-    ["Importo pagato", importo],
-    ["Data e ora di accettazione e pagamento", dataOra],
-    ["Termini di servizio", "accettati (dichiarazioni 1, 2 e 3), versione del 14 dicembre 2026"],
-    ...risposte.map((r) => [r.domanda, r.risposta]),
-    ["Riferimento pagamento", sessione.id],
-  ].filter(Boolean);
 
   const linkDati = `${SITO}/dati-fatturazione/?session_id=${encodeURIComponent(sessione.id)}`;
 
   const notaRecesso = sceltaInizio === "impresa"
     ? ""
     : privatoSubito
-    ? "Hai chiesto che i lavori inizino subito: come previsto dall'art. 12 dei Termini, se recedi entro 14 giorni corrispondi solo il servizio già prestato e, a servizio completato, il diritto di recesso non è più esercitabile."
-    : "Se sei un consumatore puoi recedere entro 14 giorni dalla conclusione del contratto, come spiegato all'art. 12 dei Termini, anche con il modulo dell'Allegato C.";
+    ? "Hai chiesto di iniziare subito: se recedi entro 14 giorni paghi solo il lavoro già fatto (art. 12)."
+    : "Se sei un privato puoi recedere entro 14 giorni (art. 12 e modulo dell'Allegato C).";
+
+  const scelte = risposte
+    .filter((r) => r.chiave !== "approvazione1341")
+    .map((r) => `${r.chiave === "usoia" ? "Uso dell'IA" : r.chiave === "inizioimmediato" ? "Inizio lavori" : r.domanda}: ${r.risposta}`);
+  const dettagli = [
+    `Pagato il ${dataOra}`,
+    [nome, cliente.email, cliente.phone, cliente.address ? formattaIndirizzo(cliente.address) : ""].filter(Boolean).join(" · "),
+    "Termini accettati, compresa l'approvazione degli artt. 1341-1342 c.c. (PDF in allegato)",
+    ...scelte,
+    notaRecesso,
+    `Rif. ${sessione.id}`,
+  ].filter(Boolean);
 
   const testo = [
-    `Gentile ${nome},`,
+    `Grazie per il pagamento, ${nome}!`,
     "",
-    "grazie per il pagamento!",
+    "HAI ACQUISTATO",
+    ...(acquisti.length ? acquisti.map((x) => `- ${x.nome}: ${x.prezzo}`) : [haAbbonamento ? "- Servizio con abbonamento" : "- Servizio"]),
+    `Pagato oggi: ${importo}`,
+    ...(haAbbonamento ? ["L'abbonamento si rinnova in automatico sulla stessa carta; puoi disdirlo quando vuoi rispondendo a questa email."] : []),
     "",
-    "Ultimo passo: inserisci i dati per la fattura (meno di un minuto). Se lo hai già fatto, ignora questo passaggio.",
+    "Ultimo passo: inserisci i dati per la fattura (1 minuto):",
     linkDati,
     "",
-    "Con questa email ti confermo la conclusione del contratto e ti invio, in allegato, una copia in PDF dei Termini di servizio che hai accettato. Quella versione resta valida per questo contratto anche se la pagina online viene aggiornata in seguito.",
+    ...dettagli,
     "",
-    "Riepilogo",
-    ...righe.map(([k, v]) => `- ${k}: ${v}`),
-    "",
-    ...(notaRecesso ? [notaRecesso, ""] : []),
-    "Ti contatterò a breve per iniziare. Per qualsiasi domanda puoi rispondere a questa email.",
-    "",
-    "Luca Bagnarol · Gianni.automazioni",
-    "P.IVA 02009930930 · Viale San Giovanni 88/1, 33078 San Vito al Tagliamento (PN)",
-    `Termini: ${SITO}/termini/`,
-    `Privacy: ${SITO}/privacy/`,
+    "Luca Bagnarol · Gianni.automazioni · P.IVA 02009930930",
+    `Termini: ${SITO}/termini/ · Privacy: ${SITO}/privacy/`,
   ].join("\n");
 
-  const html = `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.55;color:#1d1a16;max-width:620px">
-<p>Gentile ${esc(nome)},</p>
-<p style="font-size:22px;font-weight:bold;margin:18px 0 6px">Grazie per il pagamento!</p>
-<p style="margin:0 0 18px">Ultimo passo: inserisci i dati per la fattura. Ci vuole meno di un minuto.</p>
-<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 8px"><tr><td align="center" bgcolor="#1f9d55" style="border-radius:12px">
+  const rigaAcquisto = (x) =>
+    `<tr><td style="padding:10px 0;border-bottom:1px solid #e5e0d6;font-size:16px">${esc(x.nome)}${x.abbonamento ? ' <span style="display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:#e8f5ee;color:#1f7a45;font-size:12px;font-weight:bold">abbonamento</span>' : ""}</td><td align="right" style="padding:10px 0 10px 12px;border-bottom:1px solid #e5e0d6;font-size:16px;font-weight:bold;white-space:nowrap">${esc(x.prezzo)}</td></tr>`;
+
+  const html = `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#1d1a16;max-width:560px">
+<p style="font-size:24px;font-weight:bold;margin:8px 0 20px">Grazie per il pagamento, ${esc(nome)}!</p>
+<div style="border:1px solid #e5e0d6;border-radius:12px;padding:6px 18px 14px;margin:0 0 22px">
+<p style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#6f675c;margin:12px 0 2px">Hai acquistato</p>
+<table role="presentation" style="border-collapse:collapse;width:100%">${
+    acquisti.length
+      ? acquisti.map(rigaAcquisto).join("")
+      : rigaAcquisto({ nome: haAbbonamento ? "Servizio con abbonamento" : "Servizio", prezzo: importo, abbonamento: haAbbonamento })
+  }
+<tr><td style="padding:12px 0 0;font-size:16px">Pagato oggi</td><td align="right" style="padding:12px 0 0 12px;font-size:22px;font-weight:bold;white-space:nowrap">${esc(importo)}</td></tr></table>
+${haAbbonamento ? '<p style="font-size:13px;color:#6f675c;margin:10px 0 0">L\'abbonamento si rinnova in automatico sulla stessa carta. Puoi disdirlo quando vuoi rispondendo a questa email.</p>' : ""}
+</div>
+<p style="margin:0 0 12px">Ultimo passo: i dati per la fattura (1 minuto).</p>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 28px"><tr><td align="center" bgcolor="#1f9d55" style="border-radius:12px">
 <a href="${esc(linkDati)}" style="display:block;padding:18px 34px;font-size:19px;font-weight:bold;color:#ffffff;text-decoration:none;border-radius:12px;background:#1f9d55">Inserisci i dati per la fattura</a>
 </td></tr></table>
-<p style="color:#6f675c;font-size:13px;margin:0 0 24px">Se lo hai già fatto, ignora questo passaggio.</p>
-<p>Con questa email ti confermo la conclusione del contratto e ti invio, in allegato, una copia in PDF dei <strong>Termini di servizio</strong> che hai accettato. Quella versione resta valida per questo contratto anche se la pagina online viene aggiornata in seguito.</p>
-<h3 style="margin:22px 0 8px">Riepilogo</h3>
-<table style="border-collapse:collapse;width:100%">${righe
-    .map(
-      ([k, v]) =>
-        `<tr><td style="padding:6px 10px 6px 0;border-bottom:1px solid #e5e0d6;color:#6f675c;vertical-align:top">${esc(k)}</td><td style="padding:6px 0;border-bottom:1px solid #e5e0d6;vertical-align:top">${esc(v)}</td></tr>`,
-    )
-    .join("")}</table>
-${notaRecesso ? `<p>${esc(notaRecesso)}</p>` : ""}
-<p>Ti contatterò a breve per iniziare. Per qualsiasi domanda puoi rispondere a questa email.</p>
-<p style="color:#6f675c;font-size:13px">Luca Bagnarol · Gianni.automazioni<br>P.IVA 02009930930 · Viale San Giovanni 88/1, 33078 San Vito al Tagliamento (PN)<br>
-<a href="${SITO}/termini/">Termini di servizio</a> · <a href="${SITO}/privacy/">Informativa privacy</a></p>
+<p style="font-size:12px;line-height:1.6;color:#8a8276;margin:0 0 14px">${dettagli.map(esc).join("<br>")}</p>
+<p style="font-size:12px;color:#8a8276;margin:0">Luca Bagnarol · Gianni.automazioni · P.IVA 02009930930<br>
+<a href="${SITO}/termini/" style="color:#8a8276">Termini</a> · <a href="${SITO}/privacy/" style="color:#8a8276">Privacy</a> · per domande rispondi a questa email</p>
 </div>`;
 
   await WorkerMailer.send(
@@ -192,7 +202,7 @@ ${notaRecesso ? `<p>${esc(notaRecesso)}</p>` : ""}
       from: { name: "Luca Bagnarol · Gianni.automazioni", email: env.GMAIL_USER },
       to: { name: nome, email: cliente.email },
       bcc: env.COPIA_A ? [env.COPIA_A] : undefined,
-      subject: "Grazie per il pagamento – conferma del contratto",
+      subject: `Grazie per il pagamento – ${importo}`,
       text: testo,
       html,
       attachments: [
@@ -204,6 +214,26 @@ ${notaRecesso ? `<p>${esc(notaRecesso)}</p>` : ""}
       ],
     },
   );
+}
+
+async function leggiRighe(sessionId, env) {
+  if (!env.STRIPE_API_KEY) return [];
+  try {
+    const r = await fetch(`${env.STRIPE_API_BASE || "https://api.stripe.com"}/v1/checkout/sessions/${encodeURIComponent(sessionId)}/line_items?limit=20`, {
+      headers: { Authorization: `Bearer ${env.STRIPE_API_KEY}` },
+    });
+    if (!r.ok) throw new Error(`Stripe ${r.status}`);
+    return (await r.json()).data || [];
+  } catch (err) {
+    console.error("Righe d'ordine non lette", sessionId, err);
+    return [];
+  }
+}
+
+function periodo(intervallo, quanti = 1) {
+  const nomi = { day: ["al giorno", "giorni"], week: ["a settimana", "settimane"], month: ["al mese", "mesi"], year: ["all'anno", "anni"] };
+  const [uno, molti] = nomi[intervallo] || ["", intervallo];
+  return quanti > 1 ? `ogni ${quanti} ${molti}` : uno;
 }
 
 function formattaIndirizzo(a) {
