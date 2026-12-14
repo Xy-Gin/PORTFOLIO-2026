@@ -214,7 +214,7 @@ ${haAbbonamento ? '<p style="font-size:13px;color:#6f675c;margin:10px 0 0">L\'ab
       html,
       attachments: [
         {
-          filename: "Termini_di_servizio_14-12-2026.pdf",
+          filename: "Termini_di_servizio_14-12-2026_rev2.pdf",
           content: pdfBase64,
           mimeType: "application/pdf",
         },

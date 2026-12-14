@@ -79,13 +79,8 @@
         <label class="scelta"><input type="checkbox" name="d1" value="si"><span class="spunta"><svg viewBox="0 0 16 16" fill="none" stroke="#000" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="testo"><strong>Accetto i <a href="/termini/" target="_blank" rel="noopener">Termini</a> e la <a href="/privacy/" target="_blank" rel="noopener">privacy</a></strong></span></label>
         <label class="scelta"><input type="checkbox" name="d2" value="si"><span class="spunta"><svg viewBox="0 0 16 16" fill="none" stroke="#000" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="testo"><strong>I materiali che invio sono miei o autorizzati</strong></span></label>
         <label class="scelta"><input type="checkbox" name="d3" value="si"><span class="spunta"><svg viewBox="0 0 16 16" fill="none" stroke="#000" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="testo"><strong>I dati che ho dato sono corretti</strong></span></label>
+        <label class="scelta"><input type="checkbox" name="ia" value="autorizzo"><span class="spunta"><svg viewBox="0 0 16 16" fill="none" stroke="#000" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="testo"><strong>Accetto l'uso dell'IA nel mio progetto (<a href="/termini/" target="_blank" rel="noopener">art. 6</a>)</strong></span></label>
         <label class="scelta"><input type="checkbox" name="a1341" value="approvo"><span class="spunta"><svg viewBox="0 0 16 16" fill="none" stroke="#000" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="testo"><strong>Approvo gli artt. 2-11 e 13 (<a href="/termini/#clausole" target="_blank" rel="noopener">1341-1342 c.c.</a>)</strong></span></label>
-      </div>
-
-      <h2>Intelligenza artificiale</h2>
-      <div class="scelte due">
-        <label class="scelta radio"><input type="radio" name="ia" value="autorizzo"><span class="spunta"><svg viewBox="0 0 16 16" fill="none" stroke="#000" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="testo"><strong>Autorizzo</strong></span></label>
-        <label class="scelta radio"><input type="radio" name="ia" value="nonautorizzo"><span class="spunta"><svg viewBox="0 0 16 16" fill="none" stroke="#000" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="testo"><strong>Non autorizzo</strong></span></label>
       </div>
 
       <h2>Chi sei</h2>
@@ -124,7 +119,7 @@
     return {
       dich: f.d1.checked && f.d2.checked && f.d3.checked,
       a1341: f.a1341.checked ? 'approvo' : '',
-      ia: (f.querySelector('input[name=ia]:checked') || {}).value || '',
+      ia: f.ia.checked ? 'autorizzo' : '',
       inizio: (f.querySelector('input[name=inizio]:checked') || {}).value || ''
     };
   }
