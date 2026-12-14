@@ -126,6 +126,7 @@ async function inviaConferma(sessione, quando, env) {
     ["Committente", nome],
     ["Email", cliente.email],
     cliente.phone ? ["Telefono", cliente.phone] : null,
+    cliente.address ? ["Indirizzo di fatturazione", formattaIndirizzo(cliente.address)] : null,
     ["Importo pagato", importo],
     ["Data e ora di accettazione e pagamento", dataOra],
     ["Termini di servizio", "accettati (dichiarazioni 1, 2 e 3), versione del 14 dicembre 2026"],
@@ -197,6 +198,14 @@ ${notaRecesso ? `<p>${esc(notaRecesso)}</p>` : ""}
       ],
     },
   );
+}
+
+function formattaIndirizzo(a) {
+  const pulisci = (x) => String(x || "").trim();
+  const righe = [pulisci(a.line1)];
+  if (pulisci(a.line2) && pulisci(a.line2).toLowerCase() !== righe[0].toLowerCase()) righe.push(pulisci(a.line2));
+  const citta = [pulisci(a.postal_code), pulisci(a.city), a.state ? `(${pulisci(a.state)})` : ""].filter(Boolean).join(" ");
+  return [...righe, citta, a.country && a.country !== "IT" ? a.country : ""].filter(Boolean).join(", ");
 }
 
 function smtp(env) {
