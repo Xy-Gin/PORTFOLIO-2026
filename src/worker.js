@@ -9,6 +9,8 @@
 import { WorkerMailer } from "worker-mailer";
 
 const WEBHOOK_PATH = "/api/stripe-webhook";
+const DATI_PATH = "/api/dati-fatturazione";
+const SITO = "https://portfolio-2026.bagnarolluca.workers.dev";
 const TOLLERANZA_FIRMA_SEC = 300;
 
 export default {
@@ -17,6 +19,10 @@ export default {
     if (url.pathname === WEBHOOK_PATH) {
       if (request.method !== "POST") return new Response("Metodo non consentito", { status: 405 });
       return gestisciWebhook(request, env);
+    }
+    if (url.pathname === DATI_PATH) {
+      if (request.method !== "POST") return new Response("Metodo non consentito", { status: 405 });
+      return gestisciDatiFatturazione(request, env);
     }
     return env.ASSETS.fetch(request);
   },
@@ -127,6 +133,8 @@ async function inviaConferma(sessione, quando, env) {
     ["Riferimento pagamento", sessione.id],
   ].filter(Boolean);
 
+  const linkDati = `${SITO}/dati-fatturazione/?session_id=${encodeURIComponent(sessione.id)}`;
+
   const notaRecesso = sceltaInizio === "impresa"
     ? ""
     : privatoSubito
@@ -142,12 +150,15 @@ async function inviaConferma(sessione, quando, env) {
     ...righe.map(([k, v]) => `- ${k}: ${v}`),
     "",
     ...(notaRecesso ? [notaRecesso, ""] : []),
+    "Per la fattura elettronica mi servono ancora codice fiscale e, se sei un'impresa, partita IVA e codice SDI o PEC. Puoi indicarli qui in meno di un minuto (se lo hai già fatto, ignora questo passaggio):",
+    linkDati,
+    "",
     "Ti contatterò a breve per iniziare. Per qualsiasi domanda puoi rispondere a questa email.",
     "",
     "Luca Bagnarol · Gianni.automazioni",
     "P.IVA 02009930930 · Viale San Giovanni 88/1, 33078 San Vito al Tagliamento (PN)",
-    "Termini: https://portfolio-2026.bagnarolluca.workers.dev/termini/",
-    "Privacy: https://portfolio-2026.bagnarolluca.workers.dev/privacy/",
+    `Termini: ${SITO}/termini/`,
+    `Privacy: ${SITO}/privacy/`,
   ].join("\n");
 
   const html = `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.55;color:#1d1a16;max-width:620px">
@@ -161,20 +172,15 @@ async function inviaConferma(sessione, quando, env) {
     )
     .join("")}</table>
 ${notaRecesso ? `<p>${esc(notaRecesso)}</p>` : ""}
+<p>Per la fattura elettronica mi servono ancora codice fiscale e, se sei un'impresa, partita IVA e codice SDI o PEC. Puoi indicarli in meno di un minuto (se lo hai già fatto, ignora questo passaggio):</p>
+<p><a href="${esc(linkDati)}" style="display:inline-block;padding:11px 20px;border-radius:999px;background:#1d1a16;color:#f6f2ea;text-decoration:none">Inserisci i dati per la fattura</a></p>
 <p>Ti contatterò a breve per iniziare. Per qualsiasi domanda puoi rispondere a questa email.</p>
 <p style="color:#6f675c;font-size:13px">Luca Bagnarol · Gianni.automazioni<br>P.IVA 02009930930 · Viale San Giovanni 88/1, 33078 San Vito al Tagliamento (PN)<br>
-<a href="https://portfolio-2026.bagnarolluca.workers.dev/termini/">Termini di servizio</a> · <a href="https://portfolio-2026.bagnarolluca.workers.dev/privacy/">Informativa privacy</a></p>
+<a href="${SITO}/termini/">Termini di servizio</a> · <a href="${SITO}/privacy/">Informativa privacy</a></p>
 </div>`;
 
   await WorkerMailer.send(
-    {
-      host: env.SMTP_HOST || "smtp.gmail.com",
-      port: Number(env.SMTP_PORT || 465),
-      secure: !env.SMTP_HOST, // TLS sempre attivo con Gmail; SMTP_HOST serve solo per le prove in locale
-      startTls: !env.SMTP_HOST,
-      authType: "plain",
-      credentials: { username: env.GMAIL_USER, password: env.GMAIL_APP_PASSWORD },
-    },
+    smtp(env),
     {
       from: { name: "Luca Bagnarol · Gianni.automazioni", email: env.GMAIL_USER },
       to: { name: nome, email: cliente.email },
@@ -191,6 +197,77 @@ ${notaRecesso ? `<p>${esc(notaRecesso)}</p>` : ""}
       ],
     },
   );
+}
+
+function smtp(env) {
+  return {
+    host: env.SMTP_HOST || "smtp.gmail.com",
+    port: Number(env.SMTP_PORT || 465),
+    secure: !env.SMTP_HOST, // TLS sempre attivo con Gmail; SMTP_HOST serve solo per le prove in locale
+    startTls: !env.SMTP_HOST,
+    authType: "plain",
+    credentials: { username: env.GMAIL_USER, password: env.GMAIL_APP_PASSWORD },
+  };
+}
+
+// Modulo /dati-fatturazione/: il cliente aggiunge i dati fiscali che Stripe non raccoglie
+// e Luca li riceve per email.
+async function gestisciDatiFatturazione(request, env) {
+  const dati = await request.formData();
+  const campo = (k, max = 120) => String(dati.get(k) || "").trim().slice(0, max);
+
+  // Campo trappola per i bot: le persone non lo vedono.
+  if (campo("sito_web")) return Response.redirect(`${SITO}/dati-fatturazione/grazie/`, 303);
+
+  const sessionId = campo("session_id", 200);
+  const tipo = campo("tipo") === "impresa" ? "impresa" : "privato";
+  const cf = campo("codice_fiscale", 16).toUpperCase();
+  const piva = campo("partita_iva", 13).toUpperCase();
+  const sdi = campo("codice_sdi", 7).toUpperCase();
+  const pec = campo("pec");
+  const referente = campo("referente");
+
+  const errori = [];
+  if (!/^cs_(live|test)_[A-Za-z0-9]+$/.test(sessionId)) errori.push("riferimento del pagamento mancante");
+  if (!/^([A-Z0-9]{16}|[0-9]{11})$/.test(cf)) errori.push("codice fiscale non valido");
+  if (tipo === "impresa") {
+    if (!/^(IT)?[0-9]{11}$/.test(piva)) errori.push("partita IVA non valida");
+    if (!sdi && !pec) errori.push("serve il codice SDI oppure la PEC");
+    if (sdi && !/^[A-Z0-9]{6,7}$/.test(sdi)) errori.push("codice SDI non valido");
+  }
+  if (errori.length) {
+    return new Response(
+      `<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><body style="font-family:system-ui;max-width:560px;margin:10vh auto;padding:0 5vw;line-height:1.6"><h1>Controlla i dati</h1><p>${errori.map(esc).join("<br>")}</p><p><a href="javascript:history.back()">Torna indietro e correggi</a></p>`,
+      { status: 400, headers: { "content-type": "text/html; charset=utf-8" } },
+    );
+  }
+
+  const righe = [
+    ["Riferimento pagamento Stripe", sessionId],
+    ["Tipo", tipo === "impresa" ? "Impresa o professionista" : "Privato"],
+    ["Codice fiscale", cf],
+    tipo === "impresa" ? ["Partita IVA", piva] : null,
+    tipo === "impresa" ? ["Codice SDI", sdi || "—"] : null,
+    tipo === "impresa" ? ["PEC", pec || "—"] : null,
+    ["Referente", referente || "—"],
+  ].filter(Boolean);
+
+  try {
+    await WorkerMailer.send(smtp(env), {
+      from: { name: "Sito · dati per la fattura", email: env.GMAIL_USER },
+      to: env.COPIA_A || env.GMAIL_USER,
+      subject: `Dati per la fattura – ${sessionId.slice(-8)}`,
+      text: righe.map(([k, v]) => `${k}: ${v}`).join("\n") +
+        "\n\nNome, email e indirizzo del cliente sono nell'email di conferma con lo stesso riferimento e su Stripe (Pagamenti).",
+    });
+  } catch (err) {
+    console.error("Invio dati fatturazione fallito", sessionId, err);
+    return new Response(
+      `<!DOCTYPE html><meta charset="utf-8"><body style="font-family:system-ui;max-width:560px;margin:10vh auto;padding:0 5vw;line-height:1.6"><h1>Qualcosa non ha funzionato</h1><p>Riprova tra poco oppure scrivi i dati a <a href="mailto:gianni.automazioni@gmail.com">gianni.automazioni@gmail.com</a>.</p>`,
+      { status: 502, headers: { "content-type": "text/html; charset=utf-8" } },
+    );
+  }
+  return Response.redirect(`${SITO}/dati-fatturazione/grazie/`, 303);
 }
 
 function esc(s) {
