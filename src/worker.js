@@ -149,7 +149,7 @@ async function inviaConferma(sessione, quando, env) {
     : "Se sei un privato puoi recedere entro 14 giorni (art. 12 e modulo dell'Allegato C).";
 
   const scelte = risposte
-    .filter((r) => r.chiave !== "approvazione1341")
+    .filter((r) => r.chiave !== "approvazione1341" && r.risposta !== "—")
     .map((r) => `${r.chiave === "usoia" ? "Uso dell'IA" : r.chiave === "inizioimmediato" ? "Inizio lavori" : r.domanda}: ${r.risposta}`);
   const dettagli = [
     `Pagato il ${dataOra}`,
